@@ -21,8 +21,6 @@ team: Gusti_Mb0ten_Sare
 event: DIGDAYA × Hackathon 2026
 tags: [Vue 3, Pinia, Go, SQLite]
 shortDescription: A dual-portal planning and compliance prototype for Indonesia’s free meal program. Kitchens verify menu cost and nutrition from one ingredient list, flag receipt markups, and target a Go and SQLite oversight API.
-repository: https://github.com/GustiMbotenSare/gusti_mboten_sare/tree/overhaul-r2
-branch: overhaul-r2
 cover:
   src: /work/gardambg/cover-960.webp
   alt: The GardaMBG menu planner against the kitchen backdrop from the prototype.

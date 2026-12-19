@@ -1,5 +1,11 @@
 # Status
 
+## 19 Desember · Perbaikan setelah audit situs live
+
+- Audit `https://webporto-alpha-six.vercel.app` menemukan canonical, `og:url`, `og:image`, sitemap, dan robots masih menunjuk ke `https://webporto-ashy.vercel.app` yang 404. Semua nilai domain di kode dan guard diganti ke `https://webporto-alpha-six.vercel.app`.
+- Tautan repositori GardaMBG di halaman studinya mengembalikan 404 karena repo tidak lagi publik. Field `repository` dan `branch` dihapus dari `src/content/projects/gardambg.md`.
+- Audit live lain lulus: 9 rute, 63 tautan (satu tautan GardaMBG di atas yang gagal), 43 aset, axe, tanpa error konsol, tanpa gambar rusak, tanpa overflow di 360/390/768/1366, Archive 6 entri, filter, Grid, state kembali, dan tanpa JavaScript.
+
 ## 19 Desember · Archive masuk build rilis
 
 - `src/pages/archive.astro` menambahkan `/archive/` ke build rilis dan pratinjau; suntikan rute di `astro.preview.mjs` dihapus. Navigasi memakai Archive di semua halaman, beranda menautkan "Full archive", dan sitemap memuat `/archive/` serta `/work/stadium-defense-gdd/`.

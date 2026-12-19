@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 const files = readdirSync('dist', { recursive: true, withFileTypes: true }).filter((f) =>
   f.isFile(),
 )
-const origin = 'https://webporto-ashy.vercel.app'
+const origin = 'https://webporto-alpha-six.vercel.app'
 const paths = files.map((file) => (file.parentPath + '/' + file.name).replaceAll('\\', '/'))
 for (const required of ['robots.txt', 'sitemap.xml', 'og-image.png', 'archive/index.html']) {
   assert(paths.includes('dist/' + required), 'Missing release file: ' + required)

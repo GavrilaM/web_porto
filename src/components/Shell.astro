@@ -10,7 +10,7 @@ interface Props {
   canonical?: boolean
 }
 const { title, theme = '', description = focus, canonical = true } = Astro.props
-const site = Astro.site ?? new URL('https://webporto-ashy.vercel.app')
+const site = Astro.site ?? new URL('https://webporto-alpha-six.vercel.app')
 const pageURL = new URL(Astro.url.pathname, site).href
 const imageURL = new URL('/og-image.png', site).href
 const fullTitle = title + ' · ' + profile.name

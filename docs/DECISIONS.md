@@ -1,5 +1,9 @@
 # Keputusan
 
+## 19 Desember 2026 · Domain Vercel aktif dan tautan GardaMBG
+- Domain produksi aktual adalah `https://webporto-alpha-six.vercel.app`, menggantikan `https://webporto-ashy.vercel.app` yang sudah 404. Nilai `site` di `astro.config.mjs`, fallback di `Shell.astro` dan `sitemap.xml.ts`, `public/robots.txt`, serta `origin` di `scripts/guard.mjs` disamakan ke domain aktif.
+- Tautan repositori GardaMBG (`GustiMbotenSare/gusti_mboten_sare/tree/overhaul-r2`) mengembalikan 404 sehingga dihapus dari `gardambg.md` bersama field `branch`. Halaman tetap merujuk ke komit repositori secara tekstual di artikel.
+
 ## 19 Desember 2026 · Archive menjadi indeks karya di rilis
 - Halaman `/archive/` (Work index) kini dibuat oleh `src/pages/archive.astro` untuk build rilis maupun pratinjau. `astro.preview.mjs` tidak lagi menyuntikkan rute sendiri; pengalihan `/c` tetap khusus pratinjau.
 - Navigasi utama selalu memuat Archive dan beranda menautkan "Full archive" di kedua build. Selected work di beranda memakai hingga lima karya unggulan yang sama di kedua build, sedangkan Archive memuat keenam proyek asli non-draf: Genesis, GardaMBG, Ravenfield Chat Reborn, Project Pitch-Armor, Claudia, dan Blocky Shorts.

@@ -553,10 +553,9 @@ try {
           }
           check(
             (await p.locator('.gallery a').count()) === 3 &&
-              (await p.locator('.sources a').getAttribute('href')) ===
-                'https://github.com/GustiMbotenSare/gusti_mboten_sare/tree/overhaul-r2',
+              (await p.locator('.sources a').count()) === 0,
             key,
-            'source',
+            'gallery only, no dead repository link',
           )
         }
         if (expected > 1) {

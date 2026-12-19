@@ -1,5 +1,13 @@
 # Hasil QA · 17 Desember 2026
 
+## Audit situs live dan perbaikan domain
+
+- Audit `https://webporto-alpha-six.vercel.app` pada 19 Desember 2026: 9 rute utama merespons 200, Archive berisi 6 proyek, tidak ada pelanggaran axe, error konsol, gambar rusak, atau overflow pada 360, 390, 768, dan 1366. Filter Software, tampilan Grid, state kembali, dan Archive tanpa JavaScript lulus.
+- Temuan: seluruh canonical, `og:url`, `og:image`, `robots.txt`, dan `sitemap.xml` menunjuk ke `https://webporto-ashy.vercel.app` yang mengembalikan 404. Domain di `astro.config.mjs`, `Shell.astro`, `sitemap.xml.ts`, `public/robots.txt`, dan `scripts/guard.mjs` sudah diganti ke `https://webporto-alpha-six.vercel.app`.
+- Temuan: tautan repositori GardaMBG (`https://github.com/GustiMbotenSare/gusti_mboten_sare/tree/overhaul-r2`) mengembalikan 404. Field `repository` dan `branch` dihapus dari `gardambg.md`.
+- Dari 63 tautan yang diperiksa, hanya tautan GardaMBG tersebut yang gagal; 43 aset termuat. Email pada Profile adalah satu-satunya `mailto:`.
+- Setelah perbaikan: check lulus 41 berkas, build rilis 10 halaman dengan guard 90 berkas, pratinjau 13 halaman, dan `npm run qa` lulus 9 rute pada 6 ukuran, tanpa JavaScript, 33 audit axe tanpa temuan.
+
 ## Archive di build rilis
 
 - `npm run check` lulus 41 berkas tanpa diagnostik. `npm run build` menghasilkan 10 halaman dan guard memeriksa 90 berkas, termasuk `dist/archive/index.html` dengan enam entri proyek, canonical, `og:url`, dan sitemap untuk `/archive/` serta `/work/stadium-defense-gdd/`. `npm run build:preview` menghasilkan 13 halaman.
