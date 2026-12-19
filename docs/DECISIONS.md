@@ -1,5 +1,11 @@
 # Keputusan
 
+## 19 Desember 2026 · Archive menjadi indeks karya di rilis
+- Halaman `/archive/` (Work index) kini dibuat oleh `src/pages/archive.astro` untuk build rilis maupun pratinjau. `astro.preview.mjs` tidak lagi menyuntikkan rute sendiri; pengalihan `/c` tetap khusus pratinjau.
+- Navigasi utama selalu memuat Archive dan beranda menautkan "Full archive" di kedua build. Selected work di beranda memakai hingga lima karya unggulan yang sama di kedua build, sedangkan Archive memuat keenam proyek asli non-draf: Genesis, GardaMBG, Ravenfield Chat Reborn, Project Pitch-Armor, Claudia, dan Blocky Shorts.
+- Sitemap menyertakan `/archive/` dan `/work/stadium-defense-gdd/`. Guard rilis mewajibkan `dist/archive/index.html` berisi enam entri proyek, memeriksa canonical serta `og:url`, dan tetap menolak demo serta rute pratinjau lain.
+- Baris daftar Archive memakai `column-gap` agar judul panjang tidak menempel ke kolom kategori pada lebar 768-900 px. Frontmatter GDD tidak lagi memuat tautan repositori.
+
 ## 19 Desember 2026 · Metadata produksi sementara
 - Untuk sementara situs memakai domain Vercel `https://webporto-ashy.vercel.app` sebagai alamat produksi di `astro.config.mjs` (`site`). Saat domain kustom dipasang, ganti nilai ini; sitemap, robots, canonical, `og:url`, dan `og:image` akan mengikuti.
 - Canonical, `og:url`, dan `og:image` hanya ditulis di build rilis. Halaman 404 tidak diberi canonical atau `og:url`. Pratinjau tetap `noindex,nofollow` dan tidak diberi tag itu. `robots.txt` diletakkan di `public/`, yang tidak dipakai pratinjau.

@@ -98,7 +98,7 @@ try {
             : id === 'home'
               ? Math.min(count, 5)
               : id === 'archive' && !fixtures
-                ? 5
+                ? 6
                 : count
     for (const [width, height] of fixtures ? [sizes[0], sizes[3]] : sizes) {
       const key = id + '-' + width
@@ -846,6 +846,7 @@ try {
       '/work/claudia/',
       '/work/blocky-shorts/',
       '/work/ravenfield/',
+      '/work/stadium-defense-gdd/',
       '/work/terrain/',
       '/work/signal/',
       '/work/phase-shift/',

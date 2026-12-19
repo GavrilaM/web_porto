@@ -1,5 +1,13 @@
 # Status
 
+## 19 Desember · Archive masuk build rilis
+
+- `src/pages/archive.astro` menambahkan `/archive/` ke build rilis dan pratinjau; suntikan rute di `astro.preview.mjs` dihapus. Navigasi memakai Archive di semua halaman, beranda menautkan "Full archive", dan sitemap memuat `/archive/` serta `/work/stadium-defense-gdd/`.
+- Archive memuat enam proyek asli tanpa demo. Selected work di beranda memakai lima karya unggulan yang sama di rilis dan pratinjau. Tautan repositori dihapus dari `src/content/projects/stadium-defense-gdd.md`.
+- Guard rilis kini mewajibkan `dist/archive/index.html` dengan enam entri proyek. QA pratinjau mengharapkan enam entri Archive dan mengenal rute GDD. `column-gap` ditambahkan pada baris daftar Archive agar judul panjang tidak menempel ke kolom kategori di 768-900 px.
+- QA lulus: check 41 berkas, build rilis 10 halaman dengan guard 90 berkas, pratinjau 13 halaman, Playwright 9 rute × 6 ukuran, uji tanpa JavaScript, dan 33 audit axe tanpa temuan. Uji asap rilis independen lulus untuk 9 rute dan 22 tautan internal. Capture ditinjau di 360, 390, 768, 1366, 1920 dan 2560.
+- Repositori baru `https://github.com/GavrilaM/web_porto` berisi commit root baru dari folder lokal, tanpa riwayat repo lama.
+
 ## 19 Desember · Metadata produksi sementara
 
 - Domain sementara `https://webporto-ashy.vercel.app` dipasang sebagai `site` di `astro.config.mjs` dan menjadi `robots.txt`, sitemap, canonical, `og:url`, serta `og:image`.

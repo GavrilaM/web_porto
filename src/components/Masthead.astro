@@ -4,9 +4,7 @@ import { profile } from '../lib/work'
 const route = Astro.url.pathname
 const links = [
   ['/', 'Home'],
-  ...(__STUDY__
-    ? [['/archive/', 'Archive']]
-    : [['/#work', 'Work']]),
+  ['/archive/', 'Archive'],
   ['/profile/', 'Profile'],
   ['/#about', 'About'],
 ]
@@ -26,7 +24,7 @@ const links = [
         href={path}
         aria-current={route === path ? 'page' : undefined}
         class:list={{
-          parent: name === (__STUDY__ ? 'Archive' : 'Work') && route.startsWith('/work/'),
+          parent: name === 'Archive' && route.startsWith('/work/'),
         }}
       >
         {name}

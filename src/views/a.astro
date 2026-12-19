@@ -6,7 +6,7 @@ import Arrow from '../components/Arrow.astro'
 import { work, pathFor, num, profile } from '../lib/work'
 const all = (await work()).filter((item) => !item.demo)
 const picks = all.filter((item) => item.featured)
-const list = __STUDY__ ? (picks.length ? picks : all).slice(0, 5) : all
+const list = (picks.length ? picks : all).slice(0, 5)
 const opener = picks.find((p) => p.openingPrint && p.cover)
 const plates = [opener, ...list.filter((p) => p !== opener)].filter(
   (p): p is NonNullable<typeof p> => !!p?.cover,
@@ -75,11 +75,9 @@ const plates = [opener, ...list.filter((p) => p !== opener)].filter(
         <h2>
           Selected work<sup>({num(list.length)})</sup>
         </h2>
-        {__STUDY__ && (
-          <a href="/archive/" class="line more">
-            Full archive <Arrow rotate={-45} size={19} />
-          </a>
-        )}
+        <a href="/archive/" class="line more">
+          Full archive <Arrow rotate={-45} size={19} />
+        </a>
       </div>
       {!list.length && <p class="empty">No projects on view.</p>}
       <div class="works">

@@ -1,5 +1,12 @@
 # Hasil QA · 17 Desember 2026
 
+## Archive di build rilis
+
+- `npm run check` lulus 41 berkas tanpa diagnostik. `npm run build` menghasilkan 10 halaman dan guard memeriksa 90 berkas, termasuk `dist/archive/index.html` dengan enam entri proyek, canonical, `og:url`, dan sitemap untuk `/archive/` serta `/work/stadium-defense-gdd/`. `npm run build:preview` menghasilkan 13 halaman.
+- `npm run qa` lulus: 9 rute pada 6 ukuran, uji tanpa JavaScript, 33 audit axe tanpa temuan, 0 masalah. Capture Archive di 360, 390, 768, 1366, 1920, 2560 serta tampilan Grid 390 dan 1366 ditinjau; judul panjang di 768 tidak lagi menempel ke kolom kategori.
+- Uji asap terpisah pada `dist` lulus untuk 9 rute di 360 dan 1366: robots `index,follow`, canonical, tautan navigasi Archive, enam entri Archive, axe, tanpa overflow, tanpa error konsol, tanpa JavaScript, filter Software, tampilan Grid, dan state tersimpan saat kembali. 22 href internal merespons 200.
+- Belum diuji: Lighthouse ulang, uji setelah deploy Vercel, perangkat fisik, Safari, Firefox, dan pembaca layar.
+
 ## Metadata produksi sementara
 
 - Domain `https://webporto-ashy.vercel.app` dipakai untuk `robots.txt`, `sitemap.xml`, canonical, `og:url`, dan `og:image`. Semuanya hanya ada di build rilis.

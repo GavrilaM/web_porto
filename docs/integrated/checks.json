@@ -3,32 +3,32 @@
   "metrics": [
     {
       "key": "home-360",
-      "bytes": 309349,
+      "bytes": 309361,
       "js": 0
     },
     {
       "key": "home-390",
-      "bytes": 309349,
+      "bytes": 309361,
       "js": 0
     },
     {
       "key": "home-768",
-      "bytes": 423859,
+      "bytes": 423871,
       "js": 0
     },
     {
       "key": "home-1366",
-      "bytes": 563139,
+      "bytes": 563151,
       "js": 0
     },
     {
       "key": "home-1920",
-      "bytes": 933393,
+      "bytes": 933405,
       "js": 0
     },
     {
       "key": "home-2560",
-      "bytes": 933393,
+      "bytes": 933405,
       "js": 0
     },
     {
@@ -63,212 +63,212 @@
     },
     {
       "key": "archive-360",
-      "bytes": 328558,
+      "bytes": 699245,
       "js": 0
     },
     {
       "key": "archive-390",
-      "bytes": 328558,
+      "bytes": 699245,
       "js": 0
     },
     {
       "key": "archive-768",
-      "bytes": 156292,
+      "bytes": 156328,
       "js": 0
     },
     {
       "key": "archive-1366",
-      "bytes": 193920,
+      "bytes": 193956,
       "js": 0
     },
     {
       "key": "archive-1920",
-      "bytes": 293538,
+      "bytes": 293574,
       "js": 0
     },
     {
       "key": "archive-2560",
-      "bytes": 505328,
+      "bytes": 505364,
       "js": 0
     },
     {
       "key": "detail-360",
-      "bytes": 149365,
+      "bytes": 149362,
       "js": 0
     },
     {
       "key": "detail-390",
-      "bytes": 149365,
+      "bytes": 149362,
       "js": 0
     },
     {
       "key": "detail-768",
-      "bytes": 181833,
+      "bytes": 181830,
       "js": 0
     },
     {
       "key": "detail-1366",
-      "bytes": 335559,
+      "bytes": 335556,
       "js": 0
     },
     {
       "key": "detail-1920",
-      "bytes": 335559,
+      "bytes": 335556,
       "js": 0
     },
     {
       "key": "detail-2560",
-      "bytes": 335559,
+      "bytes": 335556,
       "js": 0
     },
     {
       "key": "gardambg-360",
-      "bytes": 159897,
+      "bytes": 159894,
       "js": 0
     },
     {
       "key": "gardambg-390",
-      "bytes": 159897,
+      "bytes": 159894,
       "js": 0
     },
     {
       "key": "gardambg-768",
-      "bytes": 191101,
+      "bytes": 191098,
       "js": 0
     },
     {
       "key": "gardambg-1366",
-      "bytes": 263243,
+      "bytes": 263240,
       "js": 0
     },
     {
       "key": "gardambg-1920",
-      "bytes": 263243,
+      "bytes": 263240,
       "js": 0
     },
     {
       "key": "gardambg-2560",
-      "bytes": 263243,
+      "bytes": 263240,
       "js": 0
     },
     {
       "key": "genesis-360",
-      "bytes": 233933,
+      "bytes": 233930,
       "js": 0
     },
     {
       "key": "genesis-390",
-      "bytes": 233933,
+      "bytes": 233930,
       "js": 0
     },
     {
       "key": "genesis-768",
-      "bytes": 324075,
+      "bytes": 324072,
       "js": 0
     },
     {
       "key": "genesis-1366",
-      "bytes": 361703,
+      "bytes": 361700,
       "js": 0
     },
     {
       "key": "genesis-1920",
-      "bytes": 361703,
+      "bytes": 361700,
       "js": 0
     },
     {
       "key": "genesis-2560",
-      "bytes": 361703,
+      "bytes": 361700,
       "js": 0
     },
     {
       "key": "claudia-360",
-      "bytes": 202001,
+      "bytes": 201998,
       "js": 0
     },
     {
       "key": "claudia-390",
-      "bytes": 202001,
+      "bytes": 201998,
       "js": 0
     },
     {
       "key": "claudia-768",
-      "bytes": 202001,
+      "bytes": 201998,
       "js": 0
     },
     {
       "key": "claudia-1366",
-      "bytes": 241663,
+      "bytes": 241660,
       "js": 0
     },
     {
       "key": "claudia-1920",
-      "bytes": 241663,
+      "bytes": 241660,
       "js": 0
     },
     {
       "key": "claudia-2560",
-      "bytes": 731331,
+      "bytes": 731328,
       "js": 0
     },
     {
       "key": "shorts-360",
-      "bytes": 249633,
+      "bytes": 249630,
       "js": 0
     },
     {
       "key": "shorts-390",
-      "bytes": 249633,
+      "bytes": 249630,
       "js": 0
     },
     {
       "key": "shorts-768",
-      "bytes": 263837,
+      "bytes": 263834,
       "js": 0
     },
     {
       "key": "shorts-1366",
-      "bytes": 263837,
+      "bytes": 263834,
       "js": 0
     },
     {
       "key": "shorts-1920",
-      "bytes": 263837,
+      "bytes": 263834,
       "js": 0
     },
     {
       "key": "shorts-2560",
-      "bytes": 263837,
+      "bytes": 263834,
       "js": 0
     },
     {
       "key": "ravenfield-360",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     },
     {
       "key": "ravenfield-390",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     },
     {
       "key": "ravenfield-768",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     },
     {
       "key": "ravenfield-1366",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     },
     {
       "key": "ravenfield-1920",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     },
     {
       "key": "ravenfield-2560",
-      "bytes": 334215,
+      "bytes": 334212,
       "js": 0
     }
   ],
@@ -387,6 +387,10 @@
     },
     {
       "id": "/work/ravenfield/",
+      "issues": []
+    },
+    {
+      "id": "/work/stadium-defense-gdd/",
       "issues": []
     },
     {

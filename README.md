@@ -24,4 +24,4 @@ Dari root proyek di PowerShell jalankan `npm.cmd ci` untuk checkout baru, lalu `
 - `npm run fixtures` menguji variasi jumlah karya. `npm run lab` mengukur build pratinjau dengan Lighthouse mobile. `npm run capture` memperbarui tangkapan layar awal desktop dan ponsel.
 - Mulai dari [status](docs/PROGRESS.md), [brief](docs/PROJECT_BRIEF.md), [riset](docs/DESIGN_RESEARCH.md), [sistem](docs/DESIGN_SYSTEM.md), [arsitektur](docs/ARCHITECTURE.md), [konten](docs/CONTENT_GUIDE.md), [keputusan](docs/DECISIONS.md), [skill](docs/SKILLS_REGISTRY.md) dan [QA](docs/QA_REPORT.md).
 
-Beranda dan [profil](http://127.0.0.1:4321/#about) tersedia di kedua build. Pembuka memakai ilustrasi Genesis. Archive, Playground dan contoh hanya di pratinjau. Gunakan nama Gavrila saja dan jangan sertakan nomor telepon. Belum ada izin publikasi.
+Beranda, [Archive](http://127.0.0.1:4321/archive/) sebagai indeks karya, dan [profil](http://127.0.0.1:4321/profile/) tersedia di kedua build. Pembuka memakai ilustrasi Genesis. Playground dan contoh hanya di pratinjau. Gunakan nama Gavrila saja dan jangan sertakan nomor telepon.

@@ -16,14 +16,4 @@ export default defineConfig({
     },
   },
   redirects: { '/a': '/', '/c': '/archive/' },
-  integrations: [
-    {
-      name: 'portfolio-preview',
-      hooks: {
-        'astro:config:setup': ({ injectRoute }) => {
-          injectRoute({ pattern: '/archive', entrypoint: './src/views/c.astro' })
-        },
-      },
-    },
-  ],
 })

@@ -32,9 +32,9 @@ Gunakan npm dan lockfile. Node 24 sesuai .nvmrc. Windows x64 memiliki dependensi
 | Mode | Hasil dan batasan |
 |---|---|
 | `npm.cmd run dev` atau `npm.cmd run build:preview` | Prototipe terintegrasi. Build ke `.preview/`. Beranda editorial [A](http://127.0.0.1:4321/#work), indeks [C](http://127.0.0.1:4321/archive/) dan eksperimen [B](http://127.0.0.1:4321/playground/). Lima karya dan tiga demo Terrain, Phase Shift, Signal. Pembuka memakai Genesis. Terrain hanya ada di Archive. |
-| `npm.cmd run build` lalu `npm.cmd run preview` | Rilis statis `dist/` dengan beranda editorial, profil Gavrila, lima studi kasus dan 404. Archive dan Playground masih khusus pratinjau. Guard menolak demo dan placeholder. Belum siap dipublikasikan. |
+| `npm.cmd run build` lalu `npm.cmd run preview` | Rilis statis `dist/` dengan beranda editorial, Archive (indeks karya), profil Gavrila, enam studi kasus dan 404. Playground masih khusus pratinjau. Guard menolak demo dan placeholder. |
 
-**Jangan unggah .preview.** Beranda A sudah dipakai bersama. Untuk membawa arsip C dan playground B ke rilis, pisahkan konten demo dan fitur yang masih bergantung padanya terlebih dahulu. Periksa `astro.preview.mjs`, `src/pages/index.astro`, navigasi, tautan kembali, `scripts/guard.mjs` serta pengujian rute. Pertahankan perlindungan terhadap demo. Target awal Vercel Hobby, alternatif Cloudflare Pages. Belum ada persetujuan publikasi. Pertahankan noindex sampai keputusan rilis.
+**Jangan unggah .preview.** Beranda A dan Archive C sudah dipakai bersama. Untuk membawa playground B ke rilis, pisahkan konten demo dan fitur yang masih bergantung padanya terlebih dahulu. Periksa `astro.preview.mjs`, `src/pages/index.astro`, navigasi, tautan kembali, `scripts/guard.mjs` serta pengujian rute. Pertahankan perlindungan terhadap demo. Target awal Vercel Hobby, alternatif Cloudflare Pages. Rilis memakai `index,follow`, pratinjau tetap `noindex,nofollow`.
 
 ## Lima karya aktif
 
