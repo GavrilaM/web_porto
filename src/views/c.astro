@@ -1,0 +1,437 @@
+---
+import Shell from '../components/Shell.astro'
+import Art from '../components/Art.astro'
+import Arrow from '../components/Arrow.astro'
+import { work, pathFor, num } from '../lib/work'
+const list = (await work()).filter((p) => !p.demo)
+const projects = list.length
+const categories = [...new Set(list.map((p) => p.category))]
+const first = 0
+---
+
+<Shell title="Work index" theme="archive">
+  <main id="main">
+    <div class="head">
+      <h1 class="display">
+        Work <em>index</em>
+        <b>.</b>
+      </h1>
+      <div class="stamp eyebrow mono">
+        {projects} {projects === 1 ? 'project' : 'projects'}
+      </div>
+    </div>
+    {list.length > 0 && (
+      <div class="tools" hidden>
+        <div class="filter">
+          <label class="mono" for="category">
+            Filter
+          </label>
+          <select aria-label="Filter by category" name="category" id="category">
+            <option value="">All categories</option>
+            {categories.map((c) => (
+              <option>{c}</option>
+            ))}
+          </select>
+          <output class="mono" for="category">
+            {num(list.length)} items
+          </output>
+        </div>
+        <div class="toggle">
+          <button aria-pressed="true">
+            <svg viewBox="0 0 16 16" width="16" aria-hidden="true">
+              <path d="M0 2H16M0 8H16M0 14H16" stroke="currentColor" stroke-width="2" />
+            </svg>
+            List
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="16" aria-hidden="true" fill="currentColor">
+              <path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z" />
+            </svg>
+            Grid
+          </button>
+        </div>
+      </div>
+    )}
+    <section id="work" aria-label="Project archive">
+      {!list.length && <p class="empty">No projects on view.</p>}
+      <div class="entries">
+        {list.length > 0 && (
+          <div class="labels mono">
+            <span>No.</span>
+            <span>Project</span>
+            <span>Category</span>
+            <span>Year</span>
+          </div>
+        )}
+        {list.map((p, i) => (
+          <a
+            class:list={['entry', { active: i === first }]}
+            data-entry
+            href={pathFor(p)}
+            data-category={p.category}
+          >
+            <div class="thumb">
+              <Art image={p.cover} decorative sizes="(max-width:700px) 85vw,30vw" />
+            </div>
+            <span class="mono idx">{num(i + 1)}</span>
+            <h2>{p.shortTitle || p.title}</h2>
+            <span class="category">{p.category}</span>
+            <span class="year mono">{p.year}</span>
+            <Arrow rotate={-45} />
+          </a>
+        ))}
+      </div>
+      {list.length > 0 && (
+        <aside aria-label="Preview">
+          {list.map((p, i) => (
+            <a class="sample" hidden={i !== first} href={pathFor(p)} tabindex="-1">
+              <Art image={p.cover} priority={i === first} />
+              <div class="caption mono">
+                <span>
+                  Fig. {num(i + 1)} / {p.shortTitle || p.title}
+                </span>
+                <span>Open ↗</span>
+              </div>
+              <p>{p.shortDescription}</p>
+            </a>
+          ))}
+        </aside>
+      )}
+    </section>
+  </main>
+</Shell>
+<script>
+  const tools = document.querySelector<HTMLElement>('.tools')
+  if (tools) {
+    tools.hidden = false
+    const rows = [...document.querySelectorAll<HTMLElement>('.entry')]
+    const samples = [...document.querySelectorAll<HTMLElement>('.sample')]
+    const filter = tools.querySelector('select')!
+    function preview(i: number) {
+      rows.forEach((row, j) => {
+        row.classList.toggle('active', i === j)
+        samples[j].hidden = i !== j
+      })
+    }
+    rows.forEach((el, i) => {
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') preview(i)
+      })
+      el.addEventListener('focus', () => preview(i))
+    })
+    const url = new URL(location.href)
+    const saveState = () => {
+      if (filter.value) url.searchParams.set('category', filter.value)
+      else url.searchParams.delete('category')
+      if (document.querySelector('#work.grid')) url.searchParams.set('view', 'grid')
+      else url.searchParams.delete('view')
+      history.replaceState(null, '', url)
+    }
+    filter.addEventListener('change', () => {
+      rows.forEach((el) => (el.hidden = !!filter.value && el.dataset.category !== filter.value))
+      const n = rows.filter((el) => !el.hidden).length
+      tools.querySelector('output')!.value =
+        String(n).padStart(2, '0') + (n === 1 ? ' item' : ' items')
+      preview(rows.findIndex((el) => !el.hidden))
+      saveState()
+    })
+    const toggles = tools.querySelectorAll('button')
+    toggles.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        document.querySelector('#work')!.classList.toggle('grid', i === 1)
+        toggles.forEach((b) => b.setAttribute('aria-pressed', String(b === button)))
+        saveState()
+      }),
+    )
+    const category = url.searchParams.get('category')
+    if (url.searchParams.get('view') === 'grid') toggles[1].click()
+    if (category && [...filter.options].some((o) => o.value === category)) {
+      filter.value = category
+      filter.dispatchEvent(new Event('change'))
+    }
+  }
+</script>
+<style>
+  :global(.archive) {
+    --highlight: #ff6536;
+  }
+  .tools,
+  .filter,
+  .head,
+  .toggle,
+  button,
+  .caption {
+    display: flex;
+    align-items: center;
+  }
+  main {
+    margin: 0 var(--edge);
+  }
+  .head {
+    justify-content: space-between;
+    padding: clamp(2rem, 3.2vw, 4rem) 0;
+    gap: 1rem;
+  }
+  h1 {
+    font-size: clamp(5rem, 9.5vw, 11.5rem);
+  }
+  .tools {
+    border-block: 1px solid;
+    padding: 10px 0;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+  .toggle,
+  .filter {
+    gap: 1.1rem;
+  }
+  select {
+    padding: 0 0.35rem;
+    cursor: pointer;
+    color: inherit;
+    font-weight: 600;
+    border: 0;
+    background: transparent;
+    min-height: 44px;
+  }
+  .toggle {
+    gap: 0;
+    border: 1px solid;
+  }
+  button {
+    padding: 0 1rem;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-weight: 550;
+    transition:
+      background-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+  button[aria-pressed='true'] {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  @media (hover: hover) {
+    button[aria-pressed='false']:hover {
+      color: var(--ink);
+      background: var(--highlight);
+    }
+  }
+  #work {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 3vw;
+    padding-top: 2rem;
+    align-items: start;
+  }
+  .entry,
+  .labels {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 8% 1fr 27% 12% 5%;
+    padding: 0 1.3vw;
+  }
+  .labels {
+    border-bottom: 1px solid;
+    padding-bottom: 1rem;
+  }
+  .entry {
+    min-height: clamp(98px, 7.8vw, 140px);
+    border-bottom: 1px solid #18181856;
+    transition: background-color 0.15s;
+  }
+  .entry.active,
+  .entry:hover {
+    background: var(--highlight);
+  }
+  h2 {
+    font-size: clamp(1.55rem, 2.5vw, 3.25rem);
+    font-weight: 550;
+    letter-spacing: -0.065em;
+  }
+  .category small {
+    font-size: 0.8em;
+  }
+  .category {
+    font-size: clamp(0.91rem, 1.25vw, 1.4rem);
+  }
+  aside {
+    position: sticky;
+    top: 20px;
+  }
+  .sample :global(img),
+  .thumb :global(img) {
+    width: 100%;
+  }
+  .caption {
+    justify-content: space-between;
+    border-bottom: 1px solid;
+    padding: 0.9rem 0;
+  }
+  .sample p {
+    max-width: 43ch;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+  .thumb,
+  .grid aside,
+  .grid .labels {
+    display: none;
+  }
+  #work.grid {
+    display: block;
+  }
+  .grid .entries {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 2vw;
+  }
+  .grid .entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.7rem;
+    padding: 0 0 1rem;
+    background: none;
+  }
+  .grid .thumb {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .grid .idx {
+    display: none;
+  }
+  .grid .category {
+    grid-row: 3;
+  }
+  .grid .year {
+    grid-row: 3;
+    justify-self: end;
+  }
+  .grid .entry:hover h2 {
+    text-decoration: underline;
+  }
+  @media (min-width: 981px) {
+    .grid .entries:has(> .entry:nth-child(5):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .grid .entries:has(> .entry:nth-child(5):last-child) h2 {
+      font-size: clamp(1.45rem, 2vw, 2.25rem);
+    }
+  }
+  @media (max-width: 980px) {
+    #work {
+      grid-template-columns: 1fr 40%;
+      gap: 2vw;
+    }
+    .entry,
+    .labels {
+      grid-template-columns: 10% 1fr 32% 8%;
+    }
+    .year,
+    .labels span:last-child {
+      display: none;
+    }
+    .grid .entries {
+      grid-template-columns: 1fr 1fr;
+    }
+    .grid .year {
+      display: block;
+    }
+    .category {
+      font-size: 0.86rem;
+    }
+    h2 {
+      font-size: 1.38rem;
+    }
+  }
+  @media (max-width: 700px) {
+    .head {
+      display: block;
+      padding: 1.8rem 0 1.35rem;
+    }
+    .stamp {
+      margin-top: 1rem;
+    }
+    h1 {
+      font-size: 14.7vw;
+    }
+    .filter label,
+    output,
+    button span,
+    .labels,
+    aside,
+    .idx {
+      display: none;
+    }
+    .filter {
+      gap: 0;
+    }
+    select {
+      padding: 0;
+      max-width: 42vw;
+    }
+    button {
+      font-size: 0.875rem;
+      padding: 0 0.62rem;
+      gap: 0.35rem;
+    }
+    button svg {
+      width: 13px;
+    }
+    #work {
+      display: block;
+      padding-top: 0;
+    }
+    .entry {
+      grid-template-columns: 26% 1fr auto;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.2rem 1rem;
+      padding: 1rem 0.6rem;
+      min-height: 105px;
+    }
+    button[aria-pressed='true'] {
+      background: var(--highlight);
+      color: var(--ink);
+    }
+    .entry.active {
+      background: none;
+    }
+    .entry:hover {
+      background: var(--highlight);
+    }
+    .thumb {
+      display: block;
+      grid-row: 1/3;
+    }
+    .entry h2 {
+      align-self: end;
+      font-size: 1.52rem;
+    }
+    .category {
+      grid-column: 2;
+      align-self: start;
+    }
+    .entry :global(svg) {
+      grid-column: 3;
+      grid-row: 1/3;
+    }
+    .grid .entries {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .grid .entry {
+      grid-template-rows: auto auto auto;
+      padding: 1rem 0;
+    }
+    .grid .thumb {
+      grid-row: 1;
+    }
+    .grid .entry :global(svg) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .grid .category {
+      grid-column: 1;
+    }
+  }
+</style>

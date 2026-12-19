@@ -1,0 +1,357 @@
+---
+import { scenes, tones } from '../data/claudia'
+import { artURL } from '../lib/art'
+---
+
+<section id="voices" aria-labelledby="voices-title">
+  <p class="mono eyebrow">Demo &nbsp; / &nbsp; Scripted dialogue</p>
+  <h2 class="display" id="voices-title">
+    One colony, <em>three voices</em>
+    <b>.</b>
+  </h2>
+  <div class="console">
+    <fieldset class="events">
+      <legend class="mono">Colony event</legend>
+      <div>
+        {scenes.map((scene, i) => (
+          <label>
+            <input type="radio" name="event" value={scene.id} checked={i === 0} />
+            <span>{scene.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="station">
+      <fieldset class="tones">
+        <legend class="mono">Personality</legend>
+        <div>
+          {tones.map((tone) => (
+            <label>
+              <input type="radio" name="tone" value={tone} checked={tone === 'Friendly'} />
+              <span>{tone}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="transmission" aria-live="polite" aria-atomic="true">
+        {scenes.map((scene) => (
+          <div data-scene={scene.id}>
+            {tones.map((tone) => {
+              const [mood, line] = scene.lines[tone]
+              return (
+                <div data-tone={tone} data-mood={mood}>
+                  <img
+                    width="520"
+                    height="520"
+                    loading="lazy"
+                    src={artURL('/work/claudia/' + mood.toLowerCase() + '.webp')}
+                    alt=""
+                  />
+                  <div class="speech">
+                    <p class="mono">{scene.context}</p>
+                    <blockquote>“{line}”</blockquote>
+                    <p class="voice">
+                      Claudia <span class="mono">{mood}</span>
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="note">
+    Choose an event and a personality. These lines were written for this demo using the mod’s
+    original portraits. No messages are sent to an AI service.
+  </p>
+</section>
+
+<style>
+  #voices {
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.4rem);
+    border-top: 1px solid var(--ink);
+  }
+  h2.display {
+    font-size: clamp(3rem, 5.6vw, 5.1rem);
+    margin: 0.85rem 0 2rem;
+    text-wrap: pretty;
+  }
+  .console {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  fieldset,
+  legend {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    min-height: 48px;
+  }
+  label:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  input {
+    margin: 0;
+    accent-color: var(--accent);
+    width: 17px;
+    height: 17px;
+  }
+  input:focus-visible {
+    outline: 0;
+  }
+  .events legend {
+    margin-bottom: 1rem;
+  }
+  .events label {
+    border-top: 1px solid var(--rule);
+    font-size: clamp(1rem, 1.45vw, 1.25rem);
+    min-height: clamp(56px, 5vw, 70px);
+  }
+  .events label:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .events :checked + span {
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .station {
+    background: #182027;
+    color: var(--paper);
+    --rule: #ffffff36;
+  }
+  .tones {
+    border-bottom: 1px solid var(--rule);
+    padding: 0 1.7rem;
+  }
+  .tones legend {
+    float: left;
+    line-height: 64px;
+    color: #b8c5d1;
+  }
+  .tones > div {
+    display: flex;
+    justify-content: end;
+    gap: 1.8rem;
+  }
+  .tones label {
+    min-height: 64px;
+  }
+  .tones input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .tones :has(> :checked) {
+    box-shadow: inset 0 -3px var(--sun);
+    font-weight: 650;
+  }
+  .tones label:has(:focus-visible) {
+    outline-color: #ff885e;
+    outline-offset: -2px;
+  }
+  [data-tone] {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    min-height: clamp(270px, 24vw, 320px);
+  }
+  #voices .transmission img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 35%;
+    align-self: center;
+  }
+  .speech {
+    padding: clamp(1.3rem, 2.55vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .speech > .mono {
+    color: #d3dce1;
+  }
+  blockquote {
+    font:
+      400 clamp(1.7rem, 2.4vw, 2.18rem)/1.13 Instrument,
+      Georgia,
+      serif;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .voice {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+  }
+  .voice span {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--mood);
+  }
+  .voice span:before {
+    content: '';
+    width: 0.62em;
+    height: 0.62em;
+    background: currentColor;
+  }
+  [data-mood='Worried'] {
+    --mood: #ffd389;
+  }
+  [data-mood='Happy'] {
+    --mood: #a7e7ac;
+  }
+  [data-mood='Amused'] {
+    --mood: #dfbcff;
+  }
+  [data-mood='Alert'] {
+    --mood: #ff9987;
+  }
+  [data-mood='Idle'] {
+    --mood: #aad6ff;
+  }
+  .note {
+    margin: 1rem 0 0;
+    color: #48515a;
+    font-size: 0.95rem;
+    max-width: 78ch;
+  }
+  /* Native radio groups keep the comparison usable without a client runtime. */
+  @supports selector(:has(input:checked)) {
+    [data-scene],
+    [data-tone] {
+      display: none;
+    }
+    #voices:has([value='food']:checked) [data-scene='food'],
+    #voices:has([value='raid']:checked) [data-scene='raid'],
+    #voices:has([value='research']:checked) [data-scene='research'],
+    #voices:has([value='weather']:checked) [data-scene='weather'] {
+      display: block;
+    }
+    #voices:has([value='Professional']:checked) [data-tone='Professional'],
+    #voices:has([value='Friendly']:checked) [data-tone='Friendly'],
+    #voices:has([value='Sarcastic']:checked) [data-tone='Sarcastic'] {
+      display: grid;
+    }
+  }
+  @supports not selector(:has(input:checked)) {
+    .console {
+      display: block;
+    }
+    fieldset,
+    .note {
+      display: none;
+    }
+    [data-tone]::before {
+      content: attr(data-tone);
+      grid-column: 1/-1;
+      padding: 1rem;
+    }
+  }
+  @media (max-width: 960px) {
+    .console {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .events > div {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .events label:last-child {
+      border-bottom: none;
+    }
+  }
+  @media (max-width: 730px) {
+    .events > div {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .events label {
+      font-size: 0.94rem;
+      gap: 0.45em;
+      min-height: 48px;
+    }
+    .tones {
+      padding: 0.9rem 1.1rem 0;
+    }
+    .tones legend {
+      float: none;
+      position: absolute;
+      clip-path: inset(50%);
+      height: 1px;
+      line-height: 1;
+    }
+    .tones > div {
+      gap: 0;
+      justify-content: space-between;
+    }
+    .tones label {
+      font-size: clamp(0.88rem, 3.8vw, 1rem);
+      min-height: 46px;
+    }
+    [data-tone] {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      position: relative;
+    }
+    #voices .transmission img {
+      width: 86px;
+      height: 86px;
+      position: absolute;
+      left: 1.15rem;
+      top: 1.25rem;
+    }
+    .speech {
+      padding: 1.25rem 1.15rem 1.55rem;
+      display: grid;
+      grid-template-rows: 86px auto;
+      gap: 1.15rem;
+    }
+    .speech > .mono {
+      margin: 0 0 0 102px;
+      align-self: end;
+      line-height: 1.55;
+    }
+    .voice {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: start;
+      margin-left: 102px;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .speech > .mono {
+      grid-row: 1;
+      grid-column: 1;
+    }
+    blockquote {
+      font-size: clamp(1.65rem, 5.6vw, 2.1rem);
+      min-height: 4.52em;
+    }
+  }
+</style>

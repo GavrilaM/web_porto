@@ -1,0 +1,204 @@
+---
+const quantity = 15
+const reference = 38000
+const total = 855000
+const unit = total / quantity
+const per100g = unit / 10
+const refPer100g = reference / 10
+const delta = total - reference * quantity
+const money = (n: number) => 'Rp' + Math.round(n).toLocaleString('en-US')
+---
+
+<aside
+  class="receipt"
+  id="receipt-check"
+  aria-labelledby="receipt-title"
+  data-price-study
+  data-quantity={quantity}
+  data-reference={reference}
+>
+  <div class="guide">
+    <p class="mono">Reconstruction &nbsp;·&nbsp; getDeviation()</p>
+    <h2 id="receipt-title">Check a receipt.</h2>
+    <p>
+      One line from the simulated receipt. <code>unitToGrams()</code> normalizes {quantity} kg to
+      15,000 g before comparing against Surabaya’s reference and the 15% ledger threshold.
+    </p>
+    <p class="hint" hidden>
+      Move the slider to bring the difference down to 15% or less.
+    </p>
+  </div>
+  <div class="slip">
+    <p class="mono">Chicken &nbsp; / &nbsp; {quantity} kg &nbsp; (15,000 g)</p>
+    <dl>
+      <div>
+        <dt>Reference per kg</dt>
+        <dd>{money(reference)}</dd>
+      </div>
+      <div>
+        <dt>Receipt per kg</dt>
+        <dd id="unit-price">{money(unit)}</dd>
+      </div>
+      <div>
+        <dt>Per 100 g</dt>
+        <dd id="per-100g">{money(per100g)} vs {money(refPer100g)}</dd>
+      </div>
+      <div>
+        <dt>Line variance</dt>
+        <dd id="line-delta">+{money(delta)}</dd>
+      </div>
+    </dl>
+    <label for="price">
+      Receipt total <span id="total">{money(total)}</span>
+    </label>
+    <input type="range" min="570000" max="990000" step="1500" value={total} id="price" hidden />
+    <p class="verdict" role="status">
+      <strong>+50%</strong> <span>Review price</span>
+    </p>
+    <button hidden>Reset example ↺</button>
+  </div>
+</aside>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-price-study]')
+  if (root) {
+    const input = root.querySelector('input')!
+    const reset = root.querySelector('button')!
+    const quantity = Number(root.dataset.quantity)
+    const reference = Number(root.dataset.reference)
+    const refPer100g = reference / 10
+    const refLineTotal = reference * quantity
+    const money = (n: number) => 'Rp' + Math.round(n).toLocaleString('en-US')
+    function refresh() {
+      const unit = input.valueAsNumber / quantity
+      const per100g = unit / 10
+      const delta = input.valueAsNumber - refLineTotal
+      const pct = Math.round(((unit - reference) / reference) * 100)
+      input.setAttribute('aria-valuetext', money(input.valueAsNumber))
+      root!.querySelector('#total')!.textContent = money(input.valueAsNumber)
+      root!.querySelector('#unit-price')!.textContent = money(unit)
+      root!.querySelector('#per-100g')!.textContent = `${money(per100g)} vs ${money(refPer100g)}`
+      root!.querySelector('#line-delta')!.textContent =
+        delta > 0 ? `+${money(delta)}` : money(delta)
+      root!.querySelector('.verdict strong')!.textContent = (pct > 0 ? '+' : '') + pct + '%'
+      root!.querySelector('.verdict span')!.textContent =
+        pct > 15 ? 'Review price' : 'Within threshold'
+      root!.classList.toggle('clear', pct <= 15)
+    }
+    reset.hidden = input.hidden = root.querySelector<HTMLElement>('.hint')!.hidden = false
+    input.addEventListener('input', refresh)
+    reset.addEventListener('click', () => {
+      input.value = input.defaultValue
+      refresh()
+    })
+    refresh()
+  }
+</script>
+<style>
+  .receipt {
+    background: #09202c;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+    align-items: center;
+    margin: clamp(2.5rem, 6vw, 5rem) 0;
+    padding: clamp(1.2rem, 5vw, 4.6rem);
+  }
+  .guide .mono {
+    color: #7ce9c4;
+  }
+  .guide code {
+    font-family: Plex, monospace;
+    font-size: 0.88em;
+    color: #7ce9c4;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font:
+      400 clamp(2.8rem, 5vw, 4.5rem)/1 Instrument,
+      serif;
+    letter-spacing: -0.03em;
+    margin: 0.3em 0;
+  }
+  .guide p:not(.mono) {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    color: #e0e7e6;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .hint {
+    margin-top: 1rem;
+  }
+  .slip {
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(1.15rem, 3vw, 2.6rem);
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+  }
+  dl {
+    border-block: 1px dashed #898982;
+    margin: 1rem 0;
+    padding: 0.8rem 0;
+  }
+  dl div,
+  label,
+  .verdict {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  dl div {
+    padding: 0.25rem 0;
+  }
+  dt {
+    color: #49524d;
+  }
+  dd {
+    font-weight: 560;
+  }
+  label {
+    font-weight: 680;
+  }
+  input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: #08654d;
+    cursor: pointer;
+  }
+  .verdict {
+    border-top: 1px dashed #898982;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.045em;
+  }
+  .clear .verdict {
+    color: #09634f;
+  }
+  button {
+    min-height: 44px;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .receipt {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+    .slip {
+      font-size: 0.92rem;
+    }
+    .guide {
+      max-width: 43ch;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "a",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2033,
+    "CLS": 0.02828295808749751,
+    "bytes": 324643,
+    "issues": [
+      "max-potential-fid",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "b",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 1806,
+    "CLS": 0.001480694722547175,
+    "bytes": 215874,
+    "issues": [
+      "max-potential-fid",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "c",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 763,
+    "CLS": 0.003867647631967066,
+    "bytes": 267842,
+    "issues": [
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "Decide": [
+    {
+      "tick": 1,
+      "region": "A",
+      "ration": 50,
+      "population": [
+        20,
+        0
+      ],
+      "reason": "insufficient-consecutive-local-evidence"
+    },
+    {
+      "tick": 2,
+      "region": "A",
+      "ration": 50,
+      "population": [
+        19,
+        1
+      ],
+      "reason": "explore-unfamiliar-exit"
+    },
+    {
+      "tick": 3,
+      "region": "B",
+      "ration": 100,
+      "population": [
+        19,
+        1
+      ],
+      "reason": "adequate-current-feeding"
+    }
+  ],
+  "ObserveOnly": [
+    {
+      "tick": 1,
+      "region": "A",
+      "ration": 50,
+      "population": [
+        20,
+        0
+      ],
+      "reason": "observe-only"
+    },
+    {
+      "tick": 2,
+      "region": "A",
+      "ration": 50,
+      "population": [
+        20,
+        0
+      ],
+      "reason": "observe-only"
+    },
+    {
+      "tick": 3,
+      "region": "A",
+      "ration": 50,
+      "population": [
+        20,
+        0
+      ],
+      "reason": "observe-only"
+    }
+  ]
+}

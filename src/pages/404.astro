@@ -1,0 +1,22 @@
+---
+import Shell from '../components/Shell.astro'
+import Arrow from '../components/Arrow.astro'
+---
+
+<Shell title="Page not found" canonical={false}>
+  <main id="main">
+    <p class="mono">404 / Page missing</p>
+    <h1 class="display">Page not found<b>.</b></h1>
+    <a class="line" href="/">
+      Return home <Arrow />
+    </a>
+  </main>
+</Shell>
+<style>
+  main {
+    margin: 18vh var(--edge);
+  }
+  h1 {
+    margin: 1rem 0;
+  }
+</style>

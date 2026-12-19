@@ -1,0 +1,351 @@
+---
+import { artURL } from '../lib/art'
+
+const layers = [
+  {
+    step: '01 · Datasets',
+    title: 'Dual-source reference inputs',
+    detail:
+      '27 regional prices (mockSurabayaPrices.json) + 27 Kemenkes TKPI nutrient rows (nutritionTKPI.json).',
+    meta: 'unitToGrams() base: g & 100 g',
+  },
+  {
+    step: '02 · Vue 3 + Pinia',
+    title: '7 browser-persisted stores',
+    detail:
+      'commodity, kitchen, menu (immutable locked snapshots), purchase, production, audit & compliance.',
+    meta: 'Offline demo via localStorage',
+  },
+  {
+    step: '03 · Go 1.26 + Echo v4',
+    title: '7 REST endpoints / 4 tables',
+    detail:
+      'purchases, audit_trail, compliance_records & production_logs stored via modernc.org/sqlite (WAL mode).',
+    meta: 'Idempotent startup ALTER TABLE',
+  },
+]
+
+const states = [
+  {
+    id: 'persisted',
+    label: 'Live SQLite',
+    badge: 'Live · SQLite (patched query)',
+    title: 'Persisted backend rows',
+    src: '/work/gardambg/persisted-960.webp',
+    alt: 'Government dashboard displaying a green Live · SQLite badge and a local test kitchen Dapur Uji 01 with score 90 and one Rp855,000 purchase anomaly.',
+    summary:
+      'Captured after patching GetDashboardData() in verification to drop its broken SELECT on missing column markup_dicegah and surface SQLite errors explicitly. Dapur Uji 01 persists across server restarts with Rp0 prevented markup because audit_trail stores no savings amount.',
+  },
+  {
+    id: 'seed',
+    label: 'Empty seed',
+    badge: 'Go seed fallback',
+    title: 'Zero rows in SQLite tables',
+    src: '/work/gardambg/seed-960.webp',
+    alt: 'Government dashboard connected to the Go server with empty tables, rendering six seed kitchens labeled CONTOH DEMO.',
+    summary:
+      'When Go responds before any audit or purchase is recorded (or in unpatched fa12717 when the SELECT query fails silently), audit_handler.go calls getSeedDashboardData() and returns six synthetic seed-001 through seed-006 kitchens labeled CONTOH DEMO.',
+  },
+  {
+    id: 'offline',
+    label: 'API offline',
+    badge: 'Client fallback',
+    title: 'Go backend unreachable',
+    src: '/work/gardambg/review-960.webp',
+    alt: 'Government dashboard showing an API unreachable warning banner and falling back to fictional browser demo records.',
+    summary:
+      'When http://localhost:8080 fails to respond (Failed to fetch), GovDashboard.vue catches the network error, renders a warning banner for reviewers, and switches to its client-side sample vendor record (Dapur Sehat Surabaya, score 88).',
+  },
+]
+---
+
+<section class="system" id="architecture" aria-labelledby="system-heading">
+  <div class="top">
+    <div>
+      <p class="mono eyebrow">Architecture &nbsp;/&nbsp; Client–server split</p>
+      <h2 class="display" id="system-heading">
+        Three states of the <em>oversight feed</em>
+        <b>.</b>
+      </h2>
+    </div>
+    <p class="lead">
+      The frontend runs standalone during kitchen demos, while the Go and SQLite service sits behind
+      a defensive three-tier fallback in <code>GovDashboard.vue</code>.
+    </p>
+  </div>
+
+  <ol class="pipeline" aria-label="GardaMBG system layers">
+    {
+      layers.map((layer) => (
+        <li>
+          <span class="mono step">{layer.step}</span>
+          <h3>{layer.title}</h3>
+          <p>{layer.detail}</p>
+          <p class="mono meta">{layer.meta}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="explorer">
+    <fieldset class="modes">
+      <legend class="mono">Select dashboard data state</legend>
+      <div class="tabs">
+        {
+          states.map((s, i) => (
+            <label>
+              <input type="radio" name="garda-state" value={s.id} checked={i === 0} />
+              <span>{s.label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="stage" aria-live="polite" aria-atomic="true">
+      {
+        states.map((s) => (
+          <div class="panel" data-state={s.id}>
+            <div class="shot">
+              <img
+                width="960"
+                height="683"
+                loading="lazy"
+                src={artURL(s.src)}
+                srcset={`${artURL(s.src.replace('-960.', '-480.'))} 480w, ${artURL(s.src)} 960w, ${artURL(s.src.replace('-960.', '-1920.'))} 1920w`}
+                sizes="(max-width: 760px) 90vw, 660px"
+                alt={s.alt}
+              />
+            </div>
+            <div class="notes">
+              <p class="mono tag">{s.badge}</p>
+              <h3>{s.title}</h3>
+              <p>{s.summary}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .system {
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-top: clamp(1.75rem, 3vw, 2.6rem);
+    border-top: 1px solid var(--ink);
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 6%;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+  h2.display {
+    font-size: clamp(2.8rem, 5vw, 4.6rem);
+    margin-top: 0.75rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #49524d;
+    text-wrap: pretty;
+  }
+  .lead code {
+    font-family: Plex, monospace;
+    font-size: 0.88em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .pipeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .pipeline li {
+    padding: 1.35rem 1.4rem 1.35rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .pipeline li + li {
+    border-left: 1px solid var(--rule);
+    padding-left: 1.4rem;
+  }
+  .step {
+    color: var(--accent);
+  }
+  .pipeline h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .pipeline p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #49524d;
+    text-wrap: pretty;
+  }
+  .pipeline .meta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--ink);
+  }
+  .explorer {
+    background: #112f29;
+    color: var(--paper);
+    --rule: #ffffff36;
+  }
+  fieldset,
+  legend {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .modes {
+    padding: 0 1.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .modes legend {
+    float: left;
+    line-height: 54px;
+    color: #cbdece;
+  }
+  .tabs {
+    display: flex;
+    justify-content: end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .tabs label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tabs input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+  .tabs label:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .tabs :has(> :checked) {
+    box-shadow: inset 0 -3px var(--sun);
+    font-weight: 650;
+  }
+  .tabs label:has(:focus-visible) {
+    outline: 3px solid #ffbd6d;
+    outline-offset: -3px;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2rem;
+    padding: clamp(1.2rem, 2.5vw, 2.2rem);
+    align-items: center;
+  }
+  .shot {
+    min-width: 0;
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid #ffffff2b;
+  }
+  .notes {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .tag {
+    color: #7ce9c4;
+  }
+  .notes h3 {
+    font:
+      400 clamp(1.8rem, 2.8vw, 2.5rem)/1.08 Instrument,
+      Georgia,
+      serif;
+    letter-spacing: -0.02em;
+  }
+  .notes p:not(.mono) {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e4ebe6;
+    text-wrap: pretty;
+  }
+  @supports selector(:has(input:checked)) {
+    .panel {
+      display: none;
+    }
+    .explorer:has([value='persisted']:checked) [data-state='persisted'],
+    .explorer:has([value='seed']:checked) [data-state='seed'],
+    .explorer:has([value='offline']:checked) [data-state='offline'] {
+      display: grid;
+    }
+  }
+  @supports not selector(:has(input:checked)) {
+    .modes {
+      display: none;
+    }
+    .panel + .panel {
+      border-top: 1px solid var(--rule);
+    }
+  }
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .pipeline {
+      grid-template-columns: 1fr;
+    }
+    .pipeline li {
+      padding: 1.15rem 0;
+    }
+    .pipeline li + li {
+      border-left: none;
+      border-top: 1px solid var(--rule);
+      padding-left: 0;
+    }
+    .panel {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+  @media (max-width: 760px) {
+    .modes {
+      padding: 0.75rem 1.1rem 0;
+    }
+    .modes legend {
+      float: none;
+      display: block;
+      line-height: 1.45;
+      padding-block: 0.35rem 0.2rem;
+    }
+    .tabs {
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .tabs label {
+      min-height: 46px;
+      font-size: clamp(0.84rem, 3.6vw, 0.96rem);
+    }
+  }
+</style>

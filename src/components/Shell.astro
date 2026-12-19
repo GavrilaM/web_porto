@@ -1,0 +1,64 @@
+---
+import '../styles/base.css'
+import Masthead from './Masthead.astro'
+import Info from './Info.astro'
+import { focus, profile } from '../lib/work'
+interface Props {
+  title: string
+  theme?: string
+  description?: string
+  canonical?: boolean
+}
+const { title, theme = '', description = focus, canonical = true } = Astro.props
+const site = Astro.site ?? new URL('https://webporto-ashy.vercel.app')
+const pageURL = new URL(Astro.url.pathname, site).href
+const imageURL = new URL('/og-image.png', site).href
+const fullTitle = title + ' · ' + profile.name
+const listed = !__STUDY__ && canonical
+const imageAlt = profile.name + ', ' + profile.role + ' · Simulations & Systems'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={__STUDY__ ? 'noindex,nofollow' : 'index,follow'} />
+    {listed && <link rel="canonical" href={pageURL} />}
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {listed && <meta property="og:url" content={pageURL} />}
+    {listed ? (
+      <>
+        <meta property="og:image" content={imageURL} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageURL} />
+      </>
+    ) : (
+      <meta name="twitter:card" content="summary" />
+    )}
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M31.4 12.9A13 13 0 1 0 33 21H21.5' fill='none' stroke='%23f04b1d' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32.2' cy='7.6' r='2.7' fill='%23f04b1d'/%3E%3C/svg%3E"
+    />
+    <title>{title} · {profile.name}</title>
+  </head>
+  <body class={theme} data-study={__STUDY__ || undefined}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Masthead />
+    <slot />
+    <Info />
+  </body>
+</html>

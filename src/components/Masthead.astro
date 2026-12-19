@@ -1,0 +1,134 @@
+---
+import Mark from './Mark.astro'
+import { profile } from '../lib/work'
+const route = Astro.url.pathname
+const links = [
+  ['/', 'Home'],
+  ...(__STUDY__
+    ? [['/archive/', 'Archive']]
+    : [['/#work', 'Work']]),
+  ['/profile/', 'Profile'],
+  ['/#about', 'About'],
+]
+---
+
+<header class="mast" id="top">
+  <a class="brand" href="/" aria-label={profile.name + ' home'}>
+    <Mark />
+    <span>
+      {profile.name}
+      <b>.</b>
+    </span>
+  </a>
+  <nav aria-label="Main">
+    {links.map(([path, name]) => (
+      <a
+        href={path}
+        aria-current={route === path ? 'page' : undefined}
+        class:list={{
+          parent: name === (__STUDY__ ? 'Archive' : 'Work') && route.startsWith('/work/'),
+        }}
+      >
+        {name}
+      </a>
+    ))}
+  </nav>
+</header>
+<style>
+  .mast,
+  .brand,
+  nav,
+  nav a {
+    display: flex;
+    align-items: center;
+  }
+  .mast {
+    padding: 0 var(--edge);
+    min-height: var(--bar);
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand {
+    gap: 0.35em;
+    font-weight: 640;
+    font-size: clamp(1.55rem, 2vw, 2.1rem);
+    letter-spacing: -0.065em;
+    line-height: 1.15;
+  }
+  .brand :global(svg) {
+    flex: none;
+    color: var(--sun);
+    transition: transform 0.35s var(--ease);
+  }
+  .brand:hover :global(svg) {
+    transform: scale(1.1);
+  }
+  b {
+    color: var(--sun);
+  }
+  nav {
+    gap: clamp(1.6rem, 3.3vw, 4.75rem);
+  }
+  nav a {
+    min-height: 44px;
+    position: relative;
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    font-size: clamp(0.96rem, 1.14vw, 1.28rem);
+  }
+  nav a::after {
+    position: absolute;
+    content: '';
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--sun);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.18s var(--ease);
+  }
+  nav a:is([aria-current], .parent, :hover)::after {
+    transform: scaleX(1);
+  }
+  @media (max-width: 700px) {
+    .mast {
+      gap: 0;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+    .brand {
+      min-height: 42px;
+      font-size: 1.4rem;
+    }
+    .brand :global(svg) {
+      width: 26px;
+    }
+    nav {
+      gap: clamp(0.75rem, 3vw, 1.3rem);
+    }
+    nav a {
+      font-size: 0.875rem;
+    }
+  }
+  @media (max-width: 520px) {
+    nav a:first-child {
+      display: none;
+    }
+  }
+  @media (max-width: 374px) {
+    .brand {
+      font-size: 1.2rem;
+    }
+    .brand :global(svg) {
+      width: 22px;
+    }
+    nav a {
+      font-size: 0.82rem;
+    }
+    nav {
+      gap: 0.65rem;
+    }
+  }
+</style>

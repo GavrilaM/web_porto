@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perbandingan beranda · Folio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vw;color:#191917;background:#f6f5ef;font:16px/1.5 Arial,sans-serif}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid;padding-bottom:1.6rem}
+h1,h2{margin:0;font-weight:500;letter-spacing:-.05em}
+h1{font-size:clamp(2.25rem,4.7vw,6rem);line-height:1}h2{font-size:1.65rem}
+p{max-width:65ch;color:#444}
+label{cursor:pointer;padding:.7rem .82rem}
+input{accent-color:#191917;vertical-align:middle}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:2rem}
+img{width:100%;display:block;border:1px solid #19191728}
+a{color:inherit;text-underline-offset:.25em}
+article>div{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin:1em 0}
+article>div a{white-space:nowrap}
+figure{margin:0}
+.mobile,.full,body:has(#mobile:checked) .desktop,body:has(#full:checked) .desktop{display:none}
+body:has(#mobile:checked) .mobile,body:has(#full:checked) .full{display:block}
+.mobile{max-width:390px;margin:auto}
+small{font:14px monospace}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:2rem}label{padding:.5rem .25rem;font-size:14px}}
+</style>
+</head>
+<body>
+<header><h1>Tiga arah beranda</h1><div role="group" aria-label="Pilih tangkapan layar">
+<label><input type="radio" name="mode" checked> Desktop</label>
+<label><input type="radio" name="mode" id="mobile"> Ponsel</label>
+<label><input type="radio" name="mode" id="full"> Halaman penuh</label>
+</div></header>
+<p>Klik gambar untuk melihat ukuran asli. Tautan “Coba” membuka prototipe saat server lokal aktif.</p>
+<main>
+<article><div><h2><small>A /</small> Code &amp; Form</h2><a href="http://127.0.0.1:4321/a/">Coba ↗</a></div>
+<a class="desktop" href="screenshots/a-1366.webp"><img alt="Tampilan desktop Code &amp; Form" src="screenshots/a-1366.webp"></a>
+<a class="mobile" href="screenshots/a-390.webp"><img alt="Tampilan mobile Code &amp; Form" src="screenshots/a-390.webp"></a>
+<a class="full" href="screenshots/a-1366-full.webp"><img alt="Tampilan full Code &amp; Form" src="screenshots/a-1366-full.webp"></a>
+<p>Ilustrasi tinta dan judul editorial. Gunakan panah untuk melihat sampul lain.</p></article>
+<article><div><h2><small>B /</small> Object Viewer</h2><a href="http://127.0.0.1:4321/b/">Coba ↗</a></div>
+<a class="desktop" href="screenshots/b-1366.webp"><img alt="Tampilan desktop Object Viewer" src="screenshots/b-1366.webp"></a>
+<a class="mobile" href="screenshots/b-390.webp"><img alt="Tampilan mobile Object Viewer" src="screenshots/b-390.webp"></a>
+<a class="full" href="screenshots/b-1366-full.webp"><img alt="Tampilan full Object Viewer" src="screenshots/b-1366-full.webp"></a>
+<p>Pilih karya lewat gambar mini, tombol panah, atau usapan horizontal.</p></article>
+<article><div><h2><small>C /</small> Work Index</h2><a href="http://127.0.0.1:4321/c/">Coba ↗</a></div>
+<a class="desktop" href="screenshots/c-1366.webp"><img alt="Tampilan desktop Work Index" src="screenshots/c-1366.webp"></a>
+<a class="mobile" href="screenshots/c-390.webp"><img alt="Tampilan mobile Work Index" src="screenshots/c-390.webp"></a>
+<a class="full" href="screenshots/c-1366-full.webp"><img alt="Tampilan full Work Index" src="screenshots/c-1366-full.webp"></a>
+<p>Saring kategori, lalu bandingkan mode daftar dan grid.</p></article>
+</main>
+</body>
+</html>

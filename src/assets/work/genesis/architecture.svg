@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Genesis | Simulation engine mind map</title>
+<desc id="desc">Six branches connect the Genesis engine with world inputs, shared population accounting, local decisions, reproducible runs, audit records and practical applications.</desc>
+<rect width="1600" height="1000" fill="#f6f7f4"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#142c40">
+<text x="65" y="66" font-size="19" font-weight="700" fill="#176a68" text-anchor="start" letter-spacing="3">GENESIS   /   ENGINEERING PORTFOLIO</text>
+<text x="1535" y="66" font-size="21" font-weight="600" fill="#455c6d" text-anchor="end" letter-spacing="0">C#   ·   .NET 10   /   v0.5.0</text>
+<text x="65" y="134" font-size="48" font-weight="700" fill="#142c40" text-anchor="start" letter-spacing="0">From a population to one decision</text><path d="M65 166H1535 M65 915H1535" stroke="#c6d1d0" stroke-width="2"/>
+<path d="M800 540 C580 540 681 308 560 308" fill="none" stroke="#08756d" stroke-width="4"/>
+<rect x="65" y="209" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="560" cy="308" r="7" fill="#08756d"/>
+<text x="92" y="256" font-size="29" font-weight="700" fill="#08756d" text-anchor="start" letter-spacing="0">World inputs</text><circle cx="98" cy="288" r="4" fill="#08756d"/>
+<text x="116" y="296" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">12 regions linked by travel routes</text><circle cx="98" cy="326" r="4" fill="#08756d"/>
+<text x="116" y="334" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Four configurable species</text><circle cx="98" cy="364" r="4" fill="#08756d"/>
+<text x="116" y="372" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Seeded weather and finite food</text>
+<path d="M800 540 C580 540 681 540 560 540" fill="none" stroke="#2363a1" stroke-width="4"/>
+<rect x="65" y="441" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="560" cy="540" r="7" fill="#2363a1"/>
+<text x="92" y="488" font-size="29" font-weight="700" fill="#2363a1" text-anchor="start" letter-spacing="0">Shared population</text><circle cx="98" cy="520" r="4" fill="#2363a1"/>
+<text x="116" y="528" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Anonymous groups and tracked people</text><circle cx="98" cy="558" r="4" fill="#2363a1"/>
+<text x="116" y="566" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">One food allocation per month</text><circle cx="98" cy="596" r="4" fill="#2363a1"/>
+<text x="116" y="604" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Births, deaths and age transitions</text>
+<path d="M800 540 C580 540 681 772 560 772" fill="none" stroke="#945219" stroke-width="4"/>
+<rect x="65" y="673" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="560" cy="772" r="7" fill="#945219"/>
+<text x="92" y="720" font-size="29" font-weight="700" fill="#945219" text-anchor="start" letter-spacing="0">Local decisions</text><circle cx="98" cy="752" r="4" fill="#945219"/>
+<text x="116" y="760" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Eight recent feeding observations</text><circle cx="98" cy="790" r="4" fill="#945219"/>
+<text x="116" y="798" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Stay or explore an adjacent region</text><circle cx="98" cy="828" r="4" fill="#945219"/>
+<text x="116" y="836" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">One move per person per month</text>
+<path d="M800 540 C1020 540 919 308 1040 308" fill="none" stroke="#08756d" stroke-width="4"/>
+<rect x="1040" y="209" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="1040" cy="308" r="7" fill="#08756d"/>
+<text x="1067" y="256" font-size="29" font-weight="700" fill="#08756d" text-anchor="start" letter-spacing="0">Reproducible runs</text><circle cx="1073" cy="288" r="4" fill="#08756d"/>
+<text x="1091" y="296" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Seeded random streams</text><circle cx="1073" cy="326" r="4" fill="#08756d"/>
+<text x="1091" y="334" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Monthly checkpoints on request</text><circle cx="1073" cy="364" r="4" fill="#08756d"/>
+<text x="1091" y="372" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Exact replay on the tested runtime</text>
+<path d="M800 540 C1020 540 919 540 1040 540" fill="none" stroke="#2363a1" stroke-width="4"/>
+<rect x="1040" y="441" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="1040" cy="540" r="7" fill="#2363a1"/>
+<text x="1067" y="488" font-size="29" font-weight="700" fill="#2363a1" text-anchor="start" letter-spacing="0">Audit records</text><circle cx="1073" cy="520" r="4" fill="#2363a1"/>
+<text x="1091" y="528" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Biology, identity and decision logs</text><circle cx="1073" cy="558" r="4" fill="#2363a1"/>
+<text x="1091" y="566" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Links from choices to actual moves</text><circle cx="1073" cy="596" r="4" fill="#2363a1"/>
+<text x="1091" y="604" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">CSV metrics and SHA-256 checks</text>
+<path d="M800 540 C1020 540 919 772 1040 772" fill="none" stroke="#945219" stroke-width="4"/>
+<rect x="1040" y="673" width="495" height="198" rx="20" fill="#fff" stroke="#d8dfdf" stroke-width="2"/>
+<circle cx="1040" cy="772" r="7" fill="#945219"/>
+<text x="1067" y="720" font-size="29" font-weight="700" fill="#945219" text-anchor="start" letter-spacing="0">Practical uses</text><circle cx="1073" cy="752" r="4" fill="#945219"/>
+<text x="1091" y="760" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Balance a survival game economy</text><circle cx="1073" cy="790" r="4" fill="#945219"/>
+<text x="1091" y="798" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Compare drought and baseline runs</text><circle cx="1073" cy="828" r="4" fill="#945219"/>
+<text x="1091" y="836" font-size="22" font-weight="400" fill="#142c40" text-anchor="start" letter-spacing="0">Test save and resume behavior</text><circle cx="800" cy="540" r="174" fill="#f6f7f4" stroke="#b4cbc8" stroke-width="2"/><circle cx="800" cy="540" r="162" fill="#132f43"/>
+<text x="800" y="490" font-size="43" font-weight="700" fill="white" text-anchor="middle" letter-spacing="3">GENESIS</text>
+<text x="800" y="538" font-size="23" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="0">Population simulation</text>
+<text x="800" y="572" font-size="23" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="0">with individual agents</text>
+<text x="800" y="624" font-size="16" font-weight="700" fill="#8adcd0" text-anchor="middle" letter-spacing="2">MONTHLY STEPS</text>
+<text x="65" y="965" font-size="17" font-weight="700" fill="#176a68" text-anchor="start" letter-spacing="2">VERIFICATION</text>
+<text x="263" y="966" font-size="22" font-weight="600" fill="#142c40" text-anchor="start" letter-spacing="0">110 automated tests</text>
+<text x="560" y="966" font-size="22" font-weight="600" fill="#142c40" text-anchor="start" letter-spacing="0">53 CLI checks</text>
+<text x="794" y="966" font-size="22" font-weight="600" fill="#142c40" text-anchor="start" letter-spacing="0">42 benchmark archives</text>
+<text x="1535" y="966" font-size="22" font-weight="600" fill="#142c40" text-anchor="end" letter-spacing="0">Year 900 → 1,000 replay verified</text>
+</g></svg>

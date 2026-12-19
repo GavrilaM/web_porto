@@ -1,0 +1,193 @@
+[
+  {
+    "id": "home",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2342,
+    "CLS": 0.02559360713040358,
+    "bytes": 560520,
+    "issues": [
+      "total-blocking-time",
+      "max-potential-fid",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "gardambg",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 1275,
+    "CLS": 0,
+    "bytes": 214293,
+    "issues": [
+      "max-potential-fid",
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "genesis",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2260,
+    "CLS": 0.011125990034213057,
+    "bytes": 293825,
+    "issues": [
+      "max-potential-fid",
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "claudia",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2481,
+    "CLS": 0.01070856120644186,
+    "bytes": 474621,
+    "issues": [
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "shorts",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2047,
+    "CLS": 0,
+    "bytes": 275298,
+    "issues": [
+      "max-potential-fid",
+      "mainthread-work-breakdown",
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "ravenfield",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2337,
+    "CLS": 0.02093731554564118,
+    "bytes": 348815,
+    "issues": [
+      "max-potential-fid",
+      "unused-css-rules",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "archive",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 1062,
+    "CLS": 0.0195684304604944,
+    "bytes": 591315,
+    "issues": [
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "id": "playground",
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "LCP": 2044,
+    "CLS": 0.008606062145918763,
+    "bytes": 333391,
+    "issues": [
+      "max-potential-fid",
+      "is-crawlable",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

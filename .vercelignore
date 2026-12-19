@@ -1,0 +1,9 @@
+.local
+.agents
+.preview
+docs
+.playwright-cli
+test-results
+dist
+node_modules
+.git

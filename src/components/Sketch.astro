@@ -1,0 +1,26 @@
+---
+import { drawRidges } from '../lib/ridges'
+const ridges = drawRidges()
+---
+
+<svg
+  viewBox="-10 -5 450 280"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="288" cy="90" r="55" stroke="var(--sun)" stroke-width="2.4" />
+  <path d="M231 88C240 8 349 22 347 93C344 163 232 163 232 90" stroke="var(--sun)" />
+  <g transform="translate(288,90)" stroke="var(--sun)" stroke-width="2.5">
+    {Array.from({ length: 14 }, (_, i) => (
+      <path d={'M0 -67l-1 -' + (i % 3 ? 10 : 19)} transform={'rotate(' + (i * 15 - 95) + ')'} />
+    ))}
+  </g>
+  {ridges.map((d, i) => (
+    <path data-ridge d={d} fill="var(--paper)" stroke-width={i % 3 === 0 ? 2.3 : 1.15} />
+  ))}
+  <path d="M42 78q14 0 19 6q6 -9 17 -10M75 58q8 0 14 5q4 -7 14 -8M101 77q7 -1 12 4q4 -6 11 -7M365 245q45 15 61 -29l-14 9m14 -9l-1 16" />
+</svg>

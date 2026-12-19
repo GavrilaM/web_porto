@@ -1,0 +1,122 @@
+---
+interface Props {
+  population: number[]
+}
+const { population } = Astro.props
+const people = [
+  [128, 174],
+  [162, 158],
+  [194, 155],
+  [146, 190],
+  [176, 181],
+  [210, 175],
+  [103, 202],
+  [128, 212],
+  [161, 209],
+  [193, 202],
+  [210, 220],
+  [113, 232],
+  [144, 237],
+  [175, 229],
+  [194, 248],
+  [129, 258],
+  [161, 264],
+  [100, 173],
+  [81, 220],
+]
+const path = 'M244 204 C280 211 300 319 362 286 S450 262 487 228 S531 204 561 204'
+---
+
+<div class="map" aria-hidden="true">
+  <svg viewBox="0 0 750 400" width="750" height="400" fill="#142e27">
+    {people.map(([x, y]) => (
+      <circle cx={x} cy={y} r="8.8" stroke="#fff2cd" stroke-width="2.2" />
+    ))}
+    <path d={path} fill="none" stroke="#fff4d1" stroke-width="8" />
+    <path class="route" d={path} fill="none" stroke-dasharray="9 7" stroke-width="5" />
+    <circle cx="244" cy="204" r="8" fill="#fff5d5" stroke="#ac2d0e" stroke-width="4" />
+    <circle cx="561" cy="204" r="12" fill="none" stroke="#142e27" stroke-width="3" />
+    <g class="traveller" style={{ '--route': 'path("' + path + '")' }}>
+      <circle r="24" fill="#fff5d5" stroke="#192d25" stroke-width="3" />
+      <circle r="17" fill="#ee4112" />
+      <path d="M-27 -79H27V-41H7L0 -32L-7 -41H-27Z" />
+      <text
+        y="-51"
+        fill="#fff5d5"
+        text-anchor="middle"
+        font-size="26"
+        font-family="Plex, monospace"
+      >
+        P1
+      </text>
+    </g>
+  </svg>
+  {['A', 'B'].map((region, i) => (
+    <span class="place mono">
+      {region} &nbsp;/&nbsp; <strong data-count>{population[i]}</strong>
+    </span>
+  ))}
+</div>
+
+<style>
+  .map {
+    position: relative;
+    width: 100%;
+    background-image: url('../assets/work/genesis/terrain.webp');
+    background-size: 100% 100%;
+    align-self: center;
+  }
+  .map svg {
+    width: 100%;
+    height: auto;
+  }
+  .route {
+    stroke: #344a3d;
+  }
+  :global([data-away='true']) .route {
+    stroke: #c7350e;
+  }
+  .traveller {
+    transform: translate(244px, 204px);
+  }
+  :global([data-away='true']) .traveller {
+    transform: translate(561px, 204px);
+  }
+  @supports (offset-path: path('M0 0L1 1')) {
+    .map .traveller {
+      transform: none;
+      offset-path: var(--route);
+      offset-rotate: 0deg;
+      offset-distance: 0%;
+      transition: offset-distance 0.64s var(--ease);
+    }
+    :global([data-away='true']) .map .traveller {
+      offset-distance: 100%;
+    }
+  }
+  .place {
+    position: absolute;
+    left: 21%;
+    bottom: 9%;
+    transform: translateX(-50%);
+    background: #112f29;
+    color: #f7f5ee;
+    padding: 0.4em 0.8em;
+    font-size: clamp(0.76rem, 1.12vw, 1rem);
+  }
+  .place:last-child {
+    left: 75%;
+  }
+
+  @media (max-width: 660px) {
+    .map {
+      background-image: url('../assets/work/genesis/terrain-small.webp');
+    }
+    .traveller text {
+      font-size: 29px;
+    }
+    .place {
+      bottom: 6%;
+    }
+  }
+</style>

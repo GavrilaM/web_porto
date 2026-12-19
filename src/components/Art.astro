@@ -1,0 +1,56 @@
+---
+import { artURL, artWidths } from '../lib/art'
+import type { Work } from '../lib/work'
+interface Props {
+  image?: Work['cover']
+  sizes?: string
+  priority?: boolean
+  decorative?: boolean
+}
+const {
+  image,
+  sizes = '(max-width: 700px) 92vw, 45vw',
+  priority = false,
+  decorative = false,
+} = Astro.props
+const srcset = image?.responsive
+  ? artWidths(image.src)
+      .filter((w) => !image.portrait || w <= 960)
+      .map((w) => artURL(image.src.replace('-960.', '-' + w + '.')) + ' ' + w + 'w')
+      .join(', ')
+  : undefined
+---
+
+{image ? (
+  <img
+    class:list={{ portrait: image.portrait }}
+    width="960"
+    height={image.height ?? 720}
+    src={artURL(image.src)}
+    srcset={srcset}
+    sizes={srcset ? sizes : undefined}
+    alt={decorative ? '' : image.alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+) : (
+  <div class="fallback" aria-hidden="true">
+    F.
+  </div>
+)}
+<style>
+  .portrait {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  .fallback {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #222;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font: italic 2.5em Georgia;
+  }
+</style>

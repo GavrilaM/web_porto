@@ -1,0 +1,406 @@
+{
+  "count": 8,
+  "metrics": [
+    {
+      "key": "home-360",
+      "bytes": 309349,
+      "js": 0
+    },
+    {
+      "key": "home-390",
+      "bytes": 309349,
+      "js": 0
+    },
+    {
+      "key": "home-768",
+      "bytes": 423859,
+      "js": 0
+    },
+    {
+      "key": "home-1366",
+      "bytes": 563139,
+      "js": 0
+    },
+    {
+      "key": "home-1920",
+      "bytes": 933393,
+      "js": 0
+    },
+    {
+      "key": "home-2560",
+      "bytes": 933393,
+      "js": 0
+    },
+    {
+      "key": "profile-360",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "profile-390",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "profile-768",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "profile-1366",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "profile-1920",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "profile-2560",
+      "bytes": 99096,
+      "js": 0
+    },
+    {
+      "key": "archive-360",
+      "bytes": 328558,
+      "js": 0
+    },
+    {
+      "key": "archive-390",
+      "bytes": 328558,
+      "js": 0
+    },
+    {
+      "key": "archive-768",
+      "bytes": 156292,
+      "js": 0
+    },
+    {
+      "key": "archive-1366",
+      "bytes": 193920,
+      "js": 0
+    },
+    {
+      "key": "archive-1920",
+      "bytes": 293538,
+      "js": 0
+    },
+    {
+      "key": "archive-2560",
+      "bytes": 505328,
+      "js": 0
+    },
+    {
+      "key": "detail-360",
+      "bytes": 149365,
+      "js": 0
+    },
+    {
+      "key": "detail-390",
+      "bytes": 149365,
+      "js": 0
+    },
+    {
+      "key": "detail-768",
+      "bytes": 181833,
+      "js": 0
+    },
+    {
+      "key": "detail-1366",
+      "bytes": 335559,
+      "js": 0
+    },
+    {
+      "key": "detail-1920",
+      "bytes": 335559,
+      "js": 0
+    },
+    {
+      "key": "detail-2560",
+      "bytes": 335559,
+      "js": 0
+    },
+    {
+      "key": "gardambg-360",
+      "bytes": 159897,
+      "js": 0
+    },
+    {
+      "key": "gardambg-390",
+      "bytes": 159897,
+      "js": 0
+    },
+    {
+      "key": "gardambg-768",
+      "bytes": 191101,
+      "js": 0
+    },
+    {
+      "key": "gardambg-1366",
+      "bytes": 263243,
+      "js": 0
+    },
+    {
+      "key": "gardambg-1920",
+      "bytes": 263243,
+      "js": 0
+    },
+    {
+      "key": "gardambg-2560",
+      "bytes": 263243,
+      "js": 0
+    },
+    {
+      "key": "genesis-360",
+      "bytes": 233933,
+      "js": 0
+    },
+    {
+      "key": "genesis-390",
+      "bytes": 233933,
+      "js": 0
+    },
+    {
+      "key": "genesis-768",
+      "bytes": 324075,
+      "js": 0
+    },
+    {
+      "key": "genesis-1366",
+      "bytes": 361703,
+      "js": 0
+    },
+    {
+      "key": "genesis-1920",
+      "bytes": 361703,
+      "js": 0
+    },
+    {
+      "key": "genesis-2560",
+      "bytes": 361703,
+      "js": 0
+    },
+    {
+      "key": "claudia-360",
+      "bytes": 202001,
+      "js": 0
+    },
+    {
+      "key": "claudia-390",
+      "bytes": 202001,
+      "js": 0
+    },
+    {
+      "key": "claudia-768",
+      "bytes": 202001,
+      "js": 0
+    },
+    {
+      "key": "claudia-1366",
+      "bytes": 241663,
+      "js": 0
+    },
+    {
+      "key": "claudia-1920",
+      "bytes": 241663,
+      "js": 0
+    },
+    {
+      "key": "claudia-2560",
+      "bytes": 731331,
+      "js": 0
+    },
+    {
+      "key": "shorts-360",
+      "bytes": 249633,
+      "js": 0
+    },
+    {
+      "key": "shorts-390",
+      "bytes": 249633,
+      "js": 0
+    },
+    {
+      "key": "shorts-768",
+      "bytes": 263837,
+      "js": 0
+    },
+    {
+      "key": "shorts-1366",
+      "bytes": 263837,
+      "js": 0
+    },
+    {
+      "key": "shorts-1920",
+      "bytes": 263837,
+      "js": 0
+    },
+    {
+      "key": "shorts-2560",
+      "bytes": 263837,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-360",
+      "bytes": 334215,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-390",
+      "bytes": 334215,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-768",
+      "bytes": 334215,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-1366",
+      "bytes": 334215,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-1920",
+      "bytes": 334215,
+      "js": 0
+    },
+    {
+      "key": "ravenfield-2560",
+      "bytes": 334215,
+      "js": 0
+    }
+  ],
+  "audits": [
+    {
+      "id": "home-390",
+      "issues": []
+    },
+    {
+      "id": "home-1366",
+      "issues": []
+    },
+    {
+      "id": "profile-390",
+      "issues": []
+    },
+    {
+      "id": "profile-1366",
+      "issues": []
+    },
+    {
+      "id": "archive-390",
+      "issues": []
+    },
+    {
+      "id": "archive-1366",
+      "issues": []
+    },
+    {
+      "id": "detail-390",
+      "issues": []
+    },
+    {
+      "id": "detail-1366",
+      "issues": []
+    },
+    {
+      "id": "gardambg-390",
+      "issues": []
+    },
+    {
+      "id": "gardambg-1366",
+      "issues": []
+    },
+    {
+      "id": "genesis-390",
+      "issues": []
+    },
+    {
+      "id": "genesis-390-result",
+      "issues": []
+    },
+    {
+      "id": "genesis-1366",
+      "issues": []
+    },
+    {
+      "id": "claudia-390",
+      "issues": []
+    },
+    {
+      "id": "claudia-390-credits",
+      "issues": []
+    },
+    {
+      "id": "claudia-1366",
+      "issues": []
+    },
+    {
+      "id": "shorts-390",
+      "issues": []
+    },
+    {
+      "id": "shorts-1366",
+      "issues": []
+    },
+    {
+      "id": "ravenfield-390",
+      "issues": []
+    },
+    {
+      "id": "ravenfield-1366",
+      "issues": []
+    },
+    {
+      "id": "/",
+      "issues": []
+    },
+    {
+      "id": "/404.html",
+      "issues": []
+    },
+    {
+      "id": "/profile/",
+      "issues": []
+    },
+    {
+      "id": "/archive/",
+      "issues": []
+    },
+    {
+      "id": "/work/gardambg/",
+      "issues": []
+    },
+    {
+      "id": "/work/genesis/",
+      "issues": []
+    },
+    {
+      "id": "/work/claudia/",
+      "issues": []
+    },
+    {
+      "id": "/work/blocky-shorts/",
+      "issues": []
+    },
+    {
+      "id": "/work/ravenfield/",
+      "issues": []
+    },
+    {
+      "id": "/work/terrain/",
+      "issues": []
+    },
+    {
+      "id": "/work/signal/",
+      "issues": []
+    },
+    {
+      "id": "/work/phase-shift/",
+      "issues": []
+    }
+  ],
+  "problems": []
+}

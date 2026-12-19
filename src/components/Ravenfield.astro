@@ -1,0 +1,268 @@
+---
+import { moments } from '../data/ravenfield'
+import { artURL } from '../lib/art'
+---
+
+<section id="lobby" aria-labelledby="lobby-title">
+  <p class="eyebrow mono">Illustrated examples / Public v0.3</p>
+  <h2 id="lobby-title" class="display">
+    Inside the <em>chat director</em>
+    <b>.</b>
+  </h2>
+  <p>
+    Choose a moment and change one condition. Each exchange shows a possible outcome with example
+    names.
+  </p>
+  <fieldset>
+    <legend>Match moment</legend>
+    <div class="picks">
+      {moments.map(({ id, name }, i) => (
+        <label>
+          <input
+            type="radio"
+            name="moment"
+            value={id}
+            checked={i === 0}
+            aria-controls={'scene-' + id}
+          />
+          <span class="mono" aria-hidden="true">
+            0{i + 1}
+          </span>
+          {name}
+        </label>
+      ))}
+    </div>
+    {moments.map((moment) => (
+      <div id={'scene-' + moment.id} class="scene">
+        <figure>
+          <img
+            loading="lazy"
+            width="720"
+            height="540"
+            src={artURL('/work/ravenfield/' + moment.id + '.webp')}
+            alt={moment.alt}
+          />
+          <figcaption class="mono">Concept illustration · {moment.name}</figcaption>
+        </figure>
+        <div class="decision">
+          <h3>{moment.headline}</h3>
+          <p>{moment.event}</p>
+          <label class="change">
+            <input type="checkbox" />
+            {moment.change}
+          </label>
+          <div role="status" aria-atomic="true">
+            <div class="feed">
+              {moment.lines.map(([speaker, line], i) => (
+                <p class:list={{ conditional: i >= moment.kept }}>
+                  <span>({moment.channel.toLowerCase()})</span>{' '}
+                  <strong class:list={{ red: moment.id === 'rival' }}>{speaker}:</strong> {line}
+                </p>
+              ))}
+              {moment.kept === 0 && <p class="other silence">No message sent.</p>}
+            </div>
+            <p class="conditional">{moment.rule}</p>
+            <p class="other">{moment.alternate}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </fieldset>
+  <ol class="flow mono" aria-label="Message lifecycle">
+    {['Game event', 'Actor memory', 'Speaker choice', 'Delivery check', 'Possible reply'].map(
+      (item) => (
+        <li>{item}</li>
+      ),
+    )}
+  </ol>
+</section>
+<style>
+  #lobby {
+    border-block: 1px solid var(--rule);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  h2 {
+    font-size: clamp(3rem, 6.4vw, 5.6rem);
+    margin: 1rem 0;
+  }
+  p:not(.mono) {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+    max-width: 68ch;
+  }
+  fieldset {
+    position: relative;
+    margin: 2rem 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend,
+  .picks input {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+  }
+  .picks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-block: 1px solid var(--rule);
+  }
+  label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 550;
+    min-height: 52px;
+  }
+  .picks label {
+    padding: 0.65rem 1rem;
+    font-size: 1.15rem;
+  }
+  label:hover {
+    color: var(--accent);
+  }
+  .picks label:has(:checked) {
+    background: #182a40;
+    color: #fff;
+  }
+  .picks label:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    z-index: 1;
+  }
+  .scene {
+    display: none;
+    grid-template-columns: 1.06fr 1fr;
+    align-items: center;
+    gap: 5%;
+    margin-block: 2rem;
+  }
+  fieldset:has([value='squad']:checked) #scene-squad,
+  fieldset:has([value='rival']:checked) #scene-rival,
+  fieldset:has([value='scout']:checked) #scene-scout {
+    display: grid;
+  }
+  #lobby img {
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+  }
+  h3 {
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    margin-bottom: 0.9rem;
+  }
+  .change {
+    margin-top: 1rem;
+    padding: 0.6rem 0;
+    line-height: 1.35;
+  }
+  input[type='checkbox'] {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    margin: 0;
+    accent-color: #183e6b;
+  }
+  .feed {
+    display: grid;
+    align-content: center;
+    gap: 0.4rem;
+    min-height: 6.2rem;
+    background: #122438;
+    color: #fff;
+    padding: 1rem 1.1rem;
+    margin: 0.25rem 0 1rem;
+    font-family: Plex, monospace;
+  }
+  .feed p {
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+  .feed span,
+  .silence {
+    color: #d2d8df;
+  }
+  .feed strong {
+    color: #86c8ff;
+    font-weight: 400;
+  }
+  .feed .red {
+    color: #ff9982;
+  }
+  .other,
+  .decision:has(:checked) .conditional {
+    display: none;
+  }
+  .decision:has(:checked) .other {
+    display: block;
+  }
+  .flow {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1.3rem 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .flow li {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .flow li:last-child {
+    flex: none;
+  }
+  .flow li:not(:last-child)::after {
+    content: '→';
+    color: var(--accent);
+    font-size: 1.25rem;
+  }
+  @media (max-width: 850px) {
+    .scene {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin: 1.4rem auto 2rem;
+      max-width: 560px;
+    }
+    .picks label {
+      font-size: 1rem;
+      padding: 0.6rem;
+      justify-content: center;
+    }
+    .flow {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .flow li {
+      justify-content: start;
+      flex: none;
+    }
+    .flow li:not(:last-child)::after {
+      content: '↓';
+    }
+  }
+  @media (max-width: 560px) {
+    .picks label {
+      font-size: 0.94rem;
+      line-height: 1.2;
+      padding: 0.6rem 0.25rem;
+      text-align: center;
+    }
+    .picks span {
+      display: none;
+    }
+  }
+</style>

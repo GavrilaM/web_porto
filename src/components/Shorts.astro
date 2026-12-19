@@ -1,0 +1,676 @@
+---
+import ProductionMap from './ProductionMap.astro'
+import type { Work } from '../lib/work'
+import film from '../assets/work/blocky-shorts/exam.mp4'
+import episode from '../assets/work/blocky-shorts/ep03.mp4'
+import button from '../assets/work/blocky-shorts/button.mp4'
+import filmCaptions from '../assets/work/blocky-shorts/exam.vtt?url&no-inline'
+import captions from '../assets/work/blocky-shorts/ep03-id.vtt?url&no-inline'
+import subtitles from '../assets/work/blocky-shorts/ep03-en.vtt?url&no-inline'
+import buttonCaptions from '../assets/work/blocky-shorts/button.vtt?url&no-inline'
+import take from '../assets/work/blocky-shorts/ep03-raw.mp3'
+import timing from '../assets/work/blocky-shorts/ep03-mix.mp3'
+import { artURL } from '../lib/art'
+interface Props {
+  project: Work
+}
+const { project } = Astro.props
+const beats = [
+  [0, 'Animate a folding prop'],
+  [5.08, 'Hold a writing pose'],
+  [6.16, 'Match hand to sleeve'],
+  [8.8, 'Shift the eyeline'],
+  [13.24, 'Reframe the same set'],
+  [21.28, 'Sync pencil tip and line'],
+  [25.04, 'Offset strokes by 0.22 s'],
+] as const
+// EP03 uses half-open intervals in seconds. Each row is a shot, not a chapter ending at the next row.
+const shots = [
+  [14.86, 18.94, 'Canvas phone UI'],
+  [26.22, 29.88, 'Product turntable'],
+  [29.88, 31.74, 'Collar close-up'],
+  [31.74, 33.66, 'Sleeve graphics'],
+  [33.66, 37.9, 'Checkout timing'],
+  [39.64, 43.77, 'Rig comparison'],
+  [76.67, 77.78, 'Café lighting'],
+] as const
+const fps = 24
+const frame = (time: number) => Math.ceil(time * fps)
+const clock = (time: number) =>
+  String(Math.floor(time / 60)).padStart(2, '0') + ':' + (time % 60).toFixed(2).padStart(5, '0')
+const examples = [
+  [
+    'ep03-reference',
+    'Product reference',
+    'Reference photo of the white INFILESS shirt with a number and a star on opposite sleeves.',
+    557,
+    557,
+  ],
+  [
+    'ep03-print',
+    'Separate print layers',
+    'The 3D shirt with the number 23 and sleeve art attached to separate surfaces.',
+    640,
+    480,
+  ],
+  [
+    'ep03-pair',
+    'Same rig, two outfits',
+    'Side-by-side wardrobe test with the same R6 character in both outfits.',
+    640,
+    480,
+  ],
+] as const
+const poster = (id: string) => artURL('/work/blocky-shorts/' + id + '.webp')
+---
+
+<div id="studio">
+  <div class="screening">
+    <div class="description">
+      <p class="mono eyebrow">
+        {project.category} / {project.year} / {project.status}
+      </p>
+      <h1 class="display">
+        {project.title}
+        <b>.</b>
+      </h1>
+      <p class="lede">{project.shortDescription}</p>
+      <nav aria-label="Production notes">
+        <a href="#pipeline" class="line">
+          Workflow ↓
+        </a>
+        <a href="#episode" class="line">
+          EP03 ↓
+        </a>
+        <a href="#hybrid" class="line">
+          2D in 3D ↓
+        </a>
+      </nav>
+    </div>
+    <figure>
+      <video
+        controls
+        playsinline
+        preload="none"
+        width="360"
+        height="640"
+        poster={poster('exam')}
+        aria-label="Naruto fan animation: The Answer Key Was Blank, exam excerpt"
+        id="film"
+        src={film}
+      >
+        <track kind="captions" label="English" srclang="en" src={filmCaptions} />
+        <a href={film}>Watch the exam scene</a>
+      </video>
+      <figcaption class="mono">Naruto · Fan study / 00:27 / 25 fps</figcaption>
+    </figure>
+    <div class="chapters" data-player="film" hidden>
+      <p class="mono">Rig & camera / Jump to a cue</p>
+      {beats.map(([time, label]) => (
+        <button type="button" data-cue={time} aria-controls="film">
+          <span class="mono">{clock(time)}</span>
+          {label}
+          <span aria-hidden="true">▶</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <ProductionMap />
+  <section id="voice" class="columns" aria-labelledby="workflow-title">
+    <div>
+      <p class="mono eyebrow">01 / Script &amp; audio</p>
+      <h2 id="workflow-title" class="display">
+        Voice sets <em>the pace</em>
+        <b>.</b>
+      </h2>
+      <div class="takes">
+        <p class="mono">EP03 / Opening line</p>
+        <blockquote>
+          “Yesterday you told Dimas to go for the starboy look. He’s got 50,000 rupiah left.”
+        </blockquote>
+        <p class="mono">Indonesian audio / English translation</p>
+        <p>Listen for the pause after “Starboy” and the music dropping under the voice.</p>
+        {[
+          [take, 'Raw voice · 5.50 s'],
+          [timing, 'Final mix · 5.06 s'],
+        ].map(([src, label]) => (
+          <div>
+            <p class="mono">{label}</p>
+            <audio controls preload="none" src={src} aria-label={label}>
+              <a href={src}>{label}</a>
+            </audio>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="story">
+      <slot />
+    </div>
+  </section>
+  <section id="episode" class="columns" aria-labelledby="ep-title">
+    <figure class="master">
+      <video
+        id="ep03"
+        controls
+        playsinline
+        preload="none"
+        width="1080"
+        height="1920"
+        src={episode}
+        poster={poster('ep03-patio')}
+        aria-label="POV Guling Waifu, episode 3, Starboy Modal 46 Ribu. Full episode in Indonesian."
+      >
+        <track kind="captions" label="Bahasa Indonesia" srclang="id" src={captions} />
+        <track kind="subtitles" label="English" srclang="en" src={subtitles} />
+        <a href={episode}>Watch the full episode</a>
+      </video>
+      <figcaption>
+        POV Guling Waifu · EP03<span class="mono">Full episode / 01:38 / 1080 × 1920</span>
+        <span class="mono">Indonesian audio / English subtitles</span>
+      </figcaption>
+    </figure>
+    <div>
+      <p class="mono eyebrow">02 / Selective rendering</p>
+      <h2 id="ep-title" class="display">
+        Fix <em>one shot</em>
+        <b>.</b>
+      </h2>
+      <p>
+        Suppose the collar needs a tighter crop. That camera runs from 29.88 to 31.74 seconds. At 24
+        fps, I can rerender <strong>44 of 2,354 frames</strong> and keep the rest. If I change the
+        shirt itself, I need to revisit every shot that uses it.
+      </p>
+      <div class="chapters" data-player="ep03" hidden>
+        <p class="mono">Play from a cut / Frames in that shot</p>
+        {shots.map(([start, end, label]) => (
+          <button
+            type="button"
+            data-cue={frame(start) / fps}
+            data-end={frame(end) / fps}
+            aria-controls="ep03"
+          >
+            <span class="mono">{clock(start)}</span>
+            {label}
+            <span class="mono count">{frame(end) - frame(start)} frames</span>
+            <span aria-hidden="true">▶</span>
+          </button>
+        ))}
+      </div>
+      <details class="patch">
+        <summary>How the frame range is calculated</summary>
+        <p>
+          The first frame at or after 29.88 s is 718. The next shot starts at frame 762. Counting
+          from zero, the patch covers frames 718 through 761.
+        </p>
+        <pre><code>{'start = ceil(29.88 × 24) = 718\nstop  = ceil(31.74 × 24) = 762\nframes = 762 − 718 = 44'}</code></pre>
+        <p>
+          I check a still at the target time before I render the range. The renderer saves each
+          frame to a temporary file, then renames it. A resumed job can skip finished frames. A
+          final check catches missing files before encoding. These counts describe the frames to
+          redraw. The final video still needs encoding.
+        </p>
+      </details>
+      <details class="patch">
+        <summary>Timing a joke on a phone screen</summary>
+        <p>
+          The cart shows 850,000 rupiah. Dimas has 50,000. I held each total long enough to read it
+          before the next cut. At checkout, the 46,000-rupiah shirt leaves him just 4,000 for
+          parking. Showing that last number too early would give away the narrator’s punchline.
+        </p>
+      </details>
+    </div>
+  </section>
+  <section id="assets" aria-labelledby="asset-title">
+    <div class="columns">
+      <div>
+        <p class="mono eyebrow">03 / Reusable assets</p>
+        <h2 class="display" id="asset-title">
+          From photo
+          <br /> to <em>wardrobe</em>
+          <b>.</b>
+        </h2>
+      </div>
+      <div>
+        <p>
+          I start with the role an object plays in the script. Here the outfit has to change while
+          the character stays recognizable. I used a photo of the INFILESS 23 shirt to rebuild the
+          collar, boxy cut and print on the existing Blender R6 rig.
+        </p>
+        <p>
+          Three.js attaches the chest print to the torso and each sleeve graphic to its arm. I can
+          use the same garment in a close-up, on a moving character or in a side-by-side comparison.
+          A new design can reuse the pose and camera setup.
+        </p>
+      </div>
+    </div>
+    <div class="strip">
+      {examples.map(([src, label, alt, width, height], i) => (
+        <figure>
+          <img src={poster(src)} loading="lazy" width={width} height={height} alt={alt} />
+          <figcaption class="mono">
+            0{i + 1} / {label}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section id="hybrid" class="hybrid" aria-labelledby="hybrid-title">
+    <div>
+      <p class="mono eyebrow">04 / Mixed media</p>
+      <h2 class="display" id="hybrid-title">
+        2D characters
+        <br /> in a <em>3D world</em>
+        <b>.</b>
+      </h2>
+      <p>
+        A flat hand can slide through a 3D button if I animate the two separately. I use the button
+        surface as the target for the hand.
+      </p>
+      <p>
+        In React Three Fiber, the button moves in world coordinates. I offset its contact point by
+        the hand radius, then apply an inverse transform to get the position on the illustrated
+        character. The same function drives the press and the recoil.
+      </p>
+      <p>
+        That lets me adjust the spring travel without redrawing the hand path. The head, torso,
+        hands and shoes stay separate, so I can swap an expression without touching the arm motion.
+      </p>
+      <p class="mono tools">Press / frames 43–55 &nbsp; · &nbsp; Release / 81–88</p>
+    </div>
+    <figure>
+      <video
+        controls
+        playsinline
+        preload="none"
+        width="540"
+        height="960"
+        aria-label="2D hand contact with a 3D button, silent test"
+        src={button}
+        poster={poster('button')}
+      >
+        <track kind="captions" label="English" srclang="en" src={buttonCaptions} />
+        <a href={button}>Watch the contact test</a>
+      </video>
+      <figcaption class="mono">Silent contact test / 5.5 s / 30 fps</figcaption>
+    </figure>
+  </section>
+  <details class="credits">
+    <summary>Production tools &amp; credits</summary>
+    <p class="mono tools">{project.tags.join(' / ')}</p>
+    <p>
+      <em>Plotverse · The Answer Key Was Blank</em> is an unofficial Naruto fan study. Excerpt from
+      the 360 × 640 motion review, 00:24.56–00:52.04, with temporary sound effects. I use one path
+      to move the pencil tip and reveal the line on the page. In the split screen, the second stroke
+      starts 0.22 seconds later in each successive panel.
+    </p>
+    <p>
+      <em>POV Guling Waifu · Starboy Modal 46 Ribu</em> is the full EP03 master. Voice track
+      credited as Dewi in the production notes. The series uses ElevenLabs for narration. The
+      INFILESS 23 product photo comes from the episode brief.
+    </p>
+    <p>
+      <a href="https://freesound.org/people/theplax/sounds/545195/">Perfume Spray 2 by theplax</a>{' '}
+      and{' '}
+      <a href="https://freesound.org/people/ispeakwaves/sounds/570316/">
+        Calm Piano Jazz Loop by ispeakwaves
+      </a>{' '}
+      on Freesound, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both were
+      trimmed, faded and levelled for the mix.
+    </p>
+    <p>
+      Additional audio from Freesound under CC0 by qubodup, SieuAmThanh, suntemple, Rizzard,
+      JohnsonBrandEditing, N-RAZM, melle_teich, edton, gulyas25, G_M_D_THREE and ecfike.
+    </p>
+  </details>
+</div>
+<script>
+  const studio = document.querySelector('#studio')
+  if (studio) {
+    const media = studio.querySelectorAll<HTMLMediaElement>('video,audio')
+    for (const player of media) {
+      player.addEventListener('play', () => {
+        for (const other of media) if (other !== player && !other.paused) other.pause()
+      })
+    }
+    for (const chapters of studio.querySelectorAll<HTMLElement>('[data-player]')) {
+      const film = document.getElementById(chapters.dataset.player ?? '')
+      if (!(film instanceof HTMLVideoElement)) continue
+      const cues = Array.from(chapters.querySelectorAll<HTMLButtonElement>('[data-cue]'))
+      chapters.hidden = false
+      for (const cue of cues) {
+        cue.addEventListener('click', () => {
+          const start = Number(cue.dataset.cue)
+          const seek = () => {
+            film.currentTime = start
+          }
+          if (film.readyState === 0) film.addEventListener('loadedmetadata', seek, { once: true })
+          else seek()
+          film.play().catch(() => film.focus())
+          const rect = film.getBoundingClientRect()
+          if (rect.top < 0 || rect.bottom > innerHeight) film.scrollIntoView({ block: 'center' })
+        })
+      }
+      film.addEventListener('timeupdate', () => {
+        const active = cues.findLast(
+          (c) =>
+            Number(c.dataset.cue) <= film.currentTime &&
+            film.currentTime < Number(c.dataset.end ?? Infinity),
+        )
+        for (const c of cues) {
+          if (c === active) c.setAttribute('aria-current', 'true')
+          else c.removeAttribute('aria-current')
+        }
+      })
+    }
+  }
+</script>
+<style>
+  .screening,
+  .columns,
+  .hybrid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0 7%;
+    align-items: center;
+  }
+  .screening {
+    grid-template-columns: minmax(0, 1fr) min(34vw, 365px);
+    gap: 2rem 7%;
+    padding: 0 3%;
+    margin-bottom: 4rem;
+  }
+  .screening figure {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .description {
+    align-self: end;
+  }
+  h1.display {
+    font-size: clamp(4rem, 9vw, 7.25rem);
+    margin: 1.25rem 0;
+  }
+  .lede {
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    line-height: 1.42;
+    max-width: 42ch;
+    text-wrap: pretty;
+  }
+  nav {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .line {
+    border-bottom: 1px solid var(--rule);
+    font-weight: 550;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--accent);
+  }
+  video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9/16;
+    background: #192321;
+  }
+  figcaption {
+    margin-top: 0.8rem;
+  }
+  .chapters {
+    align-self: start;
+  }
+  .chapters p {
+    margin-bottom: 0.65rem;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 48px;
+    text-align: left;
+    width: 100%;
+    border-top: 1px solid var(--rule);
+  }
+  button:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  button span:last-child {
+    margin-left: auto;
+    font-size: 0.75rem;
+  }
+  button:hover,
+  button[aria-current] {
+    color: var(--accent);
+  }
+  button[aria-current] {
+    font-weight: 650;
+  }
+  section,
+  details.credits {
+    border-top: 1px solid var(--ink);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  h2.display {
+    font-size: clamp(3rem, 5.7vw, 5.1rem);
+    margin: 1.2rem 0 1.65rem;
+  }
+  section p:not(.mono),
+  .story :global(p),
+  details p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+    text-wrap: pretty;
+  }
+  .takes {
+    background: #e7e9de;
+    padding: clamp(1.3rem, 3vw, 2.6rem);
+  }
+  blockquote {
+    font:
+      italic 400 clamp(2rem, 2.7vw, 2.65rem)/1.1 Instrument,
+      serif;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.6rem;
+  }
+  .takes div {
+    margin-top: 1rem;
+  }
+  audio {
+    margin-top: 0.5rem;
+    display: block;
+    width: 100%;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+    align-items: start;
+  }
+  h2.display {
+    text-wrap: balance;
+  }
+  .story :global(h2) {
+    font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+    margin: 1.8rem 0 0;
+  }
+  .story :global(h2:first-child) {
+    margin: 0;
+  }
+  .story :global(code) {
+    font-size: 0.88em;
+  }
+  .takes p:not(.mono) {
+    font-size: 1rem;
+  }
+  #episode {
+    align-items: center;
+  }
+  .master {
+    width: min(100%, 365px);
+    justify-self: center;
+  }
+  .master figcaption {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  figcaption span {
+    display: block;
+    margin-top: 0.35rem;
+  }
+  #episode .chapters {
+    margin: 1.8rem 0 0.5rem;
+  }
+  .count {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .count + span:last-child {
+    margin-left: 0;
+  }
+  #episode .chapters button {
+    gap: 0.8rem;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: 3fr 4fr 4fr;
+    gap: 1.15rem;
+    margin-top: 2.25rem;
+  }
+  #studio .strip img {
+    margin: 0;
+    height: auto;
+    width: 100%;
+  }
+  #assets .columns {
+    align-items: center;
+  }
+  .hybrid {
+    grid-template-columns: minmax(0, 1fr) min(32vw, 310px);
+    gap: 2rem 10%;
+    padding-inline: 3%;
+  }
+  .tools {
+    line-height: 1.8;
+    margin-top: 1.55rem;
+  }
+  details a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.85rem 0;
+    font-weight: 550;
+  }
+  details p {
+    max-width: 78ch;
+  }
+  details.patch p {
+    font-size: 1rem;
+  }
+  pre {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #e7e9de;
+    white-space: pre-wrap;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    line-height: 1.75;
+  }
+  @media (max-width: 960px) {
+    .screening,
+    .hybrid {
+      padding-inline: 0;
+      gap: 1.5rem 4%;
+    }
+    .screening figure {
+      align-self: center;
+    }
+    .columns {
+      gap: 1.4rem 4%;
+    }
+    .strip {
+      gap: 0.7rem;
+    }
+    .strip figcaption {
+      letter-spacing: 0;
+      font-size: 0.67rem;
+    }
+    .takes {
+      padding: 1.25rem;
+    }
+    button,
+    #episode .chapters button {
+      gap: 0.6rem;
+      font-size: 0.94rem;
+    }
+    nav {
+      gap: 1rem;
+    }
+  }
+  @media (max-width: 760px) {
+    .screening,
+    .hybrid,
+    .columns {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+    .screening figure,
+    .hybrid figure {
+      width: min(100%, 365px);
+      align-self: center;
+    }
+    .description,
+    .chapters {
+      align-self: stretch;
+    }
+    h1.display {
+      font-size: clamp(3.6rem, 15.3vw, 6rem);
+    }
+    .line {
+      font-size: 0.95rem;
+    }
+    #assets h2 {
+      margin-bottom: 0;
+    }
+    #assets .columns {
+      gap: 0.35rem;
+      align-items: start;
+    }
+    #assets br {
+      display: none;
+    }
+    .strip {
+      grid-template-columns: 3fr 4fr;
+      row-gap: 1.25rem;
+    }
+    .strip figure:last-child {
+      grid-column: 1/-1;
+    }
+    .strip figcaption {
+      font-size: 0.67rem;
+      line-height: 1.4;
+    }
+    .hybrid figure {
+      width: min(100%, 310px);
+    }
+    .hybrid br {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    #episode .chapters button {
+      gap: 0.45rem;
+      font-size: 0.89rem;
+    }
+    #episode button .mono {
+      letter-spacing: 0;
+      font-size: 0.69rem;
+    }
+  }
+</style>

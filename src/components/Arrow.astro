@@ -1,0 +1,15 @@
+---
+const { rotate = 0, size = 22 } = Astro.props
+---
+
+<svg
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+>
+  <path transform={'rotate(' + rotate + ' 12 12)'} d="M2 12h19M13 4l8 8-8 8" />
+</svg>

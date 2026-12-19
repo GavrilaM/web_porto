@@ -1,0 +1,50 @@
+---
+import Arrow from './Arrow.astro'
+import Mark from './Mark.astro'
+import { profile } from '../lib/work'
+---
+
+<footer>
+  <div>
+    <Mark />
+    <span>{profile.name}</span>
+  </div>
+  <a class="line" href="#top">
+    Back to top <Arrow rotate={-90} size={17} />
+  </a>
+</footer>
+<style>
+  footer,
+  footer div {
+    display: flex;
+    align-items: center;
+  }
+  footer {
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.8rem;
+    margin: clamp(3.5rem, 7vw, 8rem) var(--edge) 0;
+    border-top: 1px solid var(--rule);
+  }
+  div {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+  div :global(svg) {
+    width: 24px;
+    height: 24px;
+    color: var(--sun);
+  }
+
+  a {
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    footer {
+      font-size: 0.88rem;
+    }
+  }
+</style>

@@ -1,0 +1,348 @@
+---
+import Shell from '../components/Shell.astro'
+import Arrow from '../components/Arrow.astro'
+import portrait from '../assets/gavrila.webp?url'
+import { profile, details } from '../lib/work'
+---
+
+<Shell title="Profile" description={profile.name + ' · ' + profile.role + '. ' + details.summary[0]}>
+  <main id="main" class="profile">
+    <section class="hero">
+      <div class="copy">
+        <p class="mono eyebrow">Profile</p>
+        <h1 class="display">
+          {profile.name}<span>.</span>
+        </h1>
+        <p class="role">{profile.role}, simulations &amp; systems</p>
+        <p class="lead">{profile.intro}</p>
+      </div>
+      <img
+        class="portrait"
+        src={portrait}
+        width="382"
+        height="382"
+        alt={'Portrait of ' + profile.name}
+      />
+    </section>
+    <div class="sheet">
+      <section class="bio" aria-labelledby="bio-title">
+        <div class="label">
+          <h2 class="mono" id="bio-title">About</h2>
+        </div>
+        <div class="content">
+          {details.summary.map((text) => <p>{text}</p>)}
+        </div>
+      </section>
+      <section class="bio" aria-labelledby="exp-title">
+        <div class="label">
+          <h2 class="mono" id="exp-title">Experience</h2>
+        </div>
+        <div class="content">
+          <ol class="rows">
+            {details.experience.map((item) => (
+              <li>
+                <div>
+                  <h3>{item.role}</h3>
+                  <p class="org">{item.org}</p>
+                  {item.note && <p class="note">{item.note}</p>}
+                </div>
+                <span class="mono time">{item.time}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="bio" aria-labelledby="proj-title">
+        <div class="label">
+          <h2 class="mono" id="proj-title">Selected projects</h2>
+        </div>
+        <div class="content">
+          <ol class="rows">
+            {details.projects.map((item) => (
+              <li>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p class="org">{item.role}</p>
+                  <p class="note">{item.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="bio" aria-labelledby="edu-title">
+        <div class="label">
+          <h2 class="mono" id="edu-title">Education</h2>
+        </div>
+        <div class="content">
+          <ol class="rows">
+            {details.education.map((item) => (
+              <li>
+                <div>
+                  <h3>{item.school}</h3>
+                  <p class="org">{item.program}</p>
+                </div>
+                <span class="mono time">{item.time}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="bio" aria-labelledby="tool-title">
+        <div class="label">
+          <h2 class="mono" id="tool-title">Toolkit</h2>
+        </div>
+        <div class="content">
+          <dl class="stack">
+            {details.stack.map((group) => (
+              <div>
+                <dt class="mono">{group.label}</dt>
+                <dd>{group.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 class="sub mono">Key competencies</h3>
+          <ul class="chips">
+            {details.competencies.map((item) => (
+              <li class="mono">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section class="bio" aria-labelledby="contact-title">
+        <div class="label">
+          <h2 class="mono" id="contact-title">Contact</h2>
+        </div>
+        <div class="content">
+          <a class="email" href={'mailto:' + details.email}>{details.email}</a>
+        </div>
+      </section>
+    </div>
+    <div class="next">
+      <a class="line" href="/#work">
+        Selected work <Arrow rotate={-45} />
+      </a>
+      <a class="line" href="/#about">
+        How I work <Arrow rotate={-45} />
+      </a>
+    </div>
+  </main>
+</Shell>
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin: 0 var(--edge);
+    padding: clamp(2.5rem, 4.5vw, 4.5rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  h1 {
+    font:
+      400 clamp(3.25rem, 6.5vw, 6.5rem)/0.95 Instrument,
+      Georgia,
+      serif;
+    letter-spacing: -0.034em;
+    margin: 0.12em 0 0.1em;
+  }
+  h1 span {
+    color: var(--sun);
+  }
+  .role {
+    font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+    font-weight: 540;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    max-width: 40ch;
+    margin-top: 0.8rem;
+    font-size: clamp(1.05rem, 1.3vw, 1.35rem);
+    color: #3d3e39;
+    text-wrap: pretty;
+  }
+  .portrait {
+    display: block;
+    width: clamp(120px, 15vw, 230px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    outline: 1px solid var(--ink);
+    outline-offset: 5px;
+  }
+  .sheet {
+    margin: 0 var(--edge);
+  }
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(140px, 20%) 1fr;
+    gap: 4%;
+    padding: clamp(1.8rem, 3vw, 3rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .label h2 {
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: #53544e;
+  }
+  .content {
+    max-width: 66ch;
+  }
+  .bio p {
+    font-size: clamp(1.1rem, 1.4vw, 1.45rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .content > p + p {
+    margin-top: 0.8em;
+  }
+  .rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .rows li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .rows h3 {
+    font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+    font-weight: 550;
+    letter-spacing: -0.03em;
+  }
+  .org {
+    margin-top: 0.3rem;
+    color: #53544e;
+    font-size: 1.02rem;
+  }
+  .rows .time {
+    color: #53544e;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    padding-top: 0.3rem;
+  }
+  .rows .note {
+    margin-top: 0.4rem;
+    max-width: 60ch;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: #3d3e39;
+    text-wrap: pretty;
+  }
+  .email {
+    font-size: clamp(1.1rem, 1.4vw, 1.45rem);
+    font-weight: 540;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid;
+    overflow-wrap: anywhere;
+  }
+  .email:hover {
+    color: var(--accent);
+  }
+  .stack {
+    margin: 0;
+  }
+  .stack div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .stack div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .stack dt {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #53544e;
+    padding-top: 0.2rem;
+  }
+  .stack dd {
+    font-size: 1.08rem;
+  }
+  .sub {
+    margin: 1.8rem 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #53544e;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips li {
+    font-size: 0.78rem;
+    border: 1px solid var(--rule);
+    padding: 0.35rem 0.6rem;
+    border-radius: 2px;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    margin: 0 var(--edge);
+    padding: 2.2rem 0 0;
+  }
+  .next a {
+    border-bottom: 1px solid;
+    font-weight: 550;
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .next a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 1rem;
+      padding: 1.8rem 0 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(3.25rem, 17vw, 5rem);
+    }
+    .lead {
+      margin-inline: auto;
+    }
+    .portrait {
+      width: 108px;
+      order: -1;
+      outline-offset: 3px;
+    }
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .rows li {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .rows .time {
+      padding-top: 0;
+    }
+    .stack div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

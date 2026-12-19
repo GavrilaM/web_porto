@@ -1,0 +1,486 @@
+---
+import Shell from '../../components/Shell.astro'
+import ReceiptStudy from '../../components/ReceiptStudy.astro'
+import GardaSystem from '../../components/GardaSystem.astro'
+import GenesisReplay from '../../components/GenesisReplay.astro'
+import GenesisStudy from '../../components/GenesisStudy.astro'
+import ClaudiaVoices from '../../components/ClaudiaVoices.astro'
+import Ravenfield from '../../components/Ravenfield.astro'
+import Shorts from '../../components/Shorts.astro'
+import claudiaLicense from '../../assets/work/claudia/LICENSE.txt?raw'
+import { artURL } from '../../lib/art'
+import Art from '../../components/Art.astro'
+import { render } from 'astro:content'
+import { records, pathFor, type Work, type RecordEntry } from '../../lib/work'
+export async function getStaticPaths() {
+  const entries = await records()
+  return entries.map((entry) => {
+    const next = entries.find((r) => !r.data.demo && r.data.slug === entry.data.related?.slug)
+    return { params: { slug: entry.data.slug }, props: { entry, next: next?.data } }
+  })
+}
+interface Props {
+  entry: RecordEntry
+  next?: Work
+}
+const { entry, next } = Astro.props
+const p = entry.data
+const replay = p.slug === 'genesis'
+const voices = p.slug === 'claudia'
+const radio = p.slug === 'ravenfield'
+const split = replay || voices || radio
+const { Content } = await render(entry)
+---
+
+<Shell title={p.title} description={p.shortDescription}>
+  <main id="main">
+    <header>
+      <a class="line" id="back" href={__STUDY__ ? '/archive/' : '/#work'}>
+        {__STUDY__ ? '← Archive' : '← Work'}
+      </a>
+      <span class="mono">{p.demo ? 'Demo project' : 'Case study'}</span>
+    </header>
+    <article>
+      {p.slug === 'blocky-shorts' ? (
+        <Shorts project={p}>
+          <Content />
+        </Shorts>
+      ) : (
+        <>
+          <div class:list={{ opening: split, radio }}>
+            <div>
+              <p class="mono">{[p.category, p.year, p.status].filter(Boolean).join(' / ')}</p>
+              <h1 class="display">
+                {p.title}
+                <b>.</b>
+              </h1>
+              <div class:list={{ summary: p.role }}>
+                <p class="intro">{p.shortDescription}</p>
+                {p.role && (
+                  <dl>
+                    {Object.entries({
+                      Role: p.role,
+                      Team: p.team,
+                      Event: p.event,
+                      Stack: p.tags.join(' / '),
+                    }).map(
+                      ([term, value]) =>
+                        value && (
+                          <div>
+                            <dt class="mono">{term}</dt>
+                            <dd>{value}</dd>
+                          </div>
+                        ),
+                    )}
+                  </dl>
+                )}
+              </div>
+              {p.slug === 'gardambg' && (
+                <a href="#receipt-check" class="line jump">
+                  Try the receipt check ↓
+                </a>
+              )}
+              {split && (
+                <>
+                  <p class="mono">{p.tags.join(' / ')}</p>
+                  <a href={radio ? '#lobby' : voices ? '#voices' : '#replay'} class="line jump">
+                    {radio
+                      ? 'Try three match moments ↓'
+                      : voices
+                        ? 'Try the personalities ↓'
+                        : 'Explore the migration ↓'}
+                  </a>
+                  {replay && (
+                    <a href="#drought" class="line">
+                      Compare 30 years of drought and recovery ↓
+                    </a>
+                  )}
+                </>
+              )}
+            </div>
+            {p.cover && (
+              <Art
+                image={p.cover}
+                priority
+                sizes={
+                  split
+                    ? '(max-width:760px) 90vw, (max-width:1220px) 46vw, 560px'
+                    : '(max-width:1200px) 90vw,1100px'
+                }
+              />
+            )}
+          </div>
+          {replay && <GenesisReplay />}
+          {voices && <ClaudiaVoices />}
+          {radio && <Ravenfield />}
+          <section>
+            {!p.role && !split && p.tags.length > 0 && <p class="mono">{p.tags.join(' / ')}</p>}
+            <Content />
+          </section>
+          {replay && <GenesisStudy />}
+          {radio && (
+            <div class="release">
+              <div>
+                <p class="mono eyebrow">Public build / v0.3</p>
+                <h2>Play on Windows</h2>
+                <p>
+                  Put one copy of <code>ChatReborn.rfc</code> in{' '}
+                  <code>ravenfield_Data/Mods/Chat Reborn/</code>. In Ravenfield EA39, open Instant
+                  Action → Mutators and enable Ravenfield Chat Reborn. Press <kbd>K</kbd> to hide or
+                  show the feed.
+                </p>
+              </div>
+              <div>
+                <p class="mono eyebrow">Local experiments / Unreleased</p>
+                <h2>From chat to action</h2>
+                <p>
+                  The development build tests braking for teammates, transport drop-offs and short
+                  bursts of attention to reported vehicles. These need in-game checks. Sending a
+                  squad to help a threatened flag is still a design goal.
+                </p>
+              </div>
+            </div>
+          )}
+          {p.slug === 'gardambg' && <ReceiptStudy />}
+          {p.slug === 'gardambg' && <GardaSystem />}
+          {p.gallery.length > 0 && (
+            <div class="screens">
+              <h2 class="display">
+                Inside the <em>{voices ? 'mod' : 'prototype'}</em>
+                <b>.</b>
+              </h2>
+              <div class:list={['gallery', { panorama: voices }]}>
+                {p.gallery.map((image, i) => (
+                  <figure>
+                    <a
+                      href={artURL(
+                        image.responsive ? image.src.replace('-960.', '-1920.') : image.src,
+                      )}
+                    >
+                      <Art
+                        image={image}
+                        sizes={
+                          voices && i === 0
+                            ? '(max-width:1200px) 90vw,1100px'
+                            : '(max-width:760px) 90vw,360px'
+                        }
+                      />
+                      <span class="mono">
+                        Fig. {String(i + 1).padStart(2, '0')} &nbsp; / &nbsp; Full size ↗
+                      </span>
+                    </a>
+                    {image.caption && <figcaption>{image.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="sources">
+            {p.video && (
+              <video src={p.video.src} controls preload="metadata">
+                <track default kind="captions" src={p.video.captions} srclang={p.video.lang} />
+              </video>
+            )}
+            {p.repository && (
+              <a class="line" href={p.repository}>
+                {voices || radio
+                  ? 'Mod on GitHub'
+                  : p.branch
+                    ? 'GitHub · ' + p.branch
+                    : 'Source code'}{' '}
+                ↗
+              </a>
+            )}
+            {p.branch && <p>Repository access may be required.</p>}
+            {p.liveUrl && (
+              <a class="line" href={p.liveUrl}>
+                {radio ? 'Download ChatReborn.rfc' : 'Visit project'} ↗
+              </a>
+            )}
+          </div>
+          {voices && (
+            <details>
+              <summary>Portraits and mod credits</summary>
+              <p>
+                Fan-made cover created with ImageGen using RimWorld artwork and a mod thumbnail as
+                references. Dialogue portraits come from the mod package and gameplay screenshots
+                from the project README.
+              </p>
+              <pre>{claudiaLicense}</pre>
+            </details>
+          )}
+        </>
+      )}
+    </article>
+    {next && p.related && (
+      <a href={pathFor(next)} class="related">
+        <span class="mono eyebrow">Related work</span>
+        <span class="display">
+          {next.title} <b>↗</b>
+        </span>
+        <span>{p.related.note}</span>
+      </a>
+    )}
+  </main>
+</Shell>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('#back')
+  if (back && document.referrer) {
+    const page = new URL(document.referrer)
+    if (page.origin === location.origin) {
+      if (page.pathname === '/') {
+        back.href = '/#work'
+        back.textContent = '← Selected work'
+      }
+      if (page.pathname === '/archive/') {
+        back.href = page.pathname + page.search
+        back.textContent = '← Archive'
+      }
+      if (page.pathname === '/playground/') {
+        back.href = page.pathname + page.search
+        back.textContent = '← Playground'
+      }
+    }
+  }
+</script>
+<style>
+  main {
+    width: min(90vw, 1100px);
+    margin: auto;
+    padding-bottom: 1.75rem;
+  }
+  .related {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 4rem;
+    font-size: 1.1rem;
+  }
+  .related .display {
+    font-size: clamp(2.7rem, 5vw, 5rem);
+  }
+  .related:hover .display {
+    color: var(--accent);
+  }
+  .related b {
+    font-family: DM, sans-serif;
+    font-size: 0.6em;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 4rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 5rem);
+    letter-spacing: -0.035em;
+    margin: 1rem 0;
+  }
+  .intro {
+    max-width: 38ch;
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    margin-bottom: 3rem;
+    text-wrap: pretty;
+  }
+  article :global(img) {
+    width: 100%;
+    margin-block: 2rem;
+  }
+  .opening {
+    display: grid;
+    grid-template-columns: 44fr 51fr;
+    gap: 5%;
+    align-items: center;
+  }
+  .opening :global(img) {
+    margin: 0;
+  }
+  .opening .intro {
+    margin-bottom: 1.4rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  }
+  section :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  section {
+    max-width: 640px;
+    margin: 3rem auto 0;
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+  section :global(h2) {
+    margin: 2em 0 0.6em;
+    font-size: 2rem;
+  }
+  .play {
+    margin-top: 1.7rem;
+    border-bottom: 1px solid;
+  }
+  section :global(p) {
+    margin-bottom: 1em;
+  }
+  section :global(ul),
+  section :global(ol) {
+    margin: 0 0 1em;
+    padding-left: 1.35em;
+  }
+  section :global(li) {
+    margin-bottom: 0.45em;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 6%;
+    align-items: start;
+    margin: 1.8rem 0 0;
+  }
+  .summary .intro {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr;
+    align-items: baseline;
+    padding: 0.48rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .jump,
+  .sources a {
+    border-bottom: 1px solid;
+    font-weight: 550;
+  }
+  .jump {
+    margin-top: 1rem;
+  }
+  section :global(code) {
+    font-size: 0.87em;
+    overflow-wrap: anywhere;
+  }
+  .screens {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .screens h2 {
+    font-size: clamp(2.9rem, 5vw, 4.6rem);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .gallery a {
+    display: block;
+  }
+  .panorama figure:first-child {
+    grid-column: 1 / -1;
+  }
+  details {
+    margin: 1.5rem 0;
+    max-width: 72ch;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.75rem 0;
+  }
+  summary:hover {
+    text-decoration: underline;
+  }
+  pre {
+    white-space: pre-wrap;
+    font:
+      0.85rem/1.6 Plex,
+      monospace;
+  }
+  .gallery a:hover span,
+  .jump:hover,
+  .sources a:hover {
+    color: var(--accent);
+  }
+  .gallery :global(img) {
+    margin: 0 0 0.75rem;
+  }
+  figcaption {
+    margin-top: 0.65rem;
+    line-height: 1.55;
+  }
+  .sources:not(:empty) {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    margin-top: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .sources p {
+    font-size: 0.94rem;
+  }
+  @media (max-width: 760px) {
+    .opening {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+    .opening h1 {
+      font-size: clamp(3rem, 12vw, 5rem);
+    }
+    .summary {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    dl {
+      font-size: 0.94rem;
+    }
+    section {
+      margin-top: 2rem;
+      font-size: 1.075rem;
+    }
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+  .radio h1 {
+    font-size: clamp(4rem, 7.8vw, 6.55rem);
+    line-height: 0.96;
+  }
+  .radio h1 em {
+    white-space: nowrap;
+  }
+  .release {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 6%;
+    padding-top: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--rule);
+  }
+  .release h2 {
+    font-size: 2rem;
+    margin: 0.85rem 0;
+  }
+  .release p:not(.mono) {
+    font-size: 1.06rem;
+    line-height: 1.6;
+  }
+  .release code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 760px) {
+    .radio h1 {
+      font-size: clamp(3.25rem, 16vw, 6rem);
+    }
+    .release {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

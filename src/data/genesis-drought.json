@@ -1,0 +1,178 @@
+[
+  {
+    "seed": 1,
+    "treatment": "drought",
+    "control": {
+      "population": 12926,
+      "births": 14424,
+      "deaths": 39898,
+      "migration": 72749,
+      "meanScarcity": 0.037055115256359045,
+      "foodProduced": 4971183.903946906,
+      "resistantFrequency": 0.3298004022899582
+    },
+    "treatmentResult": {
+      "population": 2582,
+      "births": 3444,
+      "deaths": 39262,
+      "migration": 9368,
+      "meanScarcity": 0.06458249737252152,
+      "foodProduced": 1275324.234934777,
+      "resistantFrequency": 0.308288148721921
+    }
+  },
+  {
+    "seed": 2,
+    "treatment": "drought",
+    "control": {
+      "population": 12987,
+      "births": 14514,
+      "deaths": 39927,
+      "migration": 79115,
+      "meanScarcity": 0.03871895327123899,
+      "foodProduced": 4943341.377599504,
+      "resistantFrequency": 0.33933933933933935
+    },
+    "treatmentResult": {
+      "population": 2531,
+      "births": 3397,
+      "deaths": 39266,
+      "migration": 10359,
+      "meanScarcity": 0.06605275925130541,
+      "foodProduced": 1259232.5175595717,
+      "resistantFrequency": 0.3544053733702094
+    }
+  },
+  {
+    "seed": 3,
+    "treatment": "drought",
+    "control": {
+      "population": 12917,
+      "births": 14571,
+      "deaths": 40054,
+      "migration": 74989,
+      "meanScarcity": 0.037925997803056555,
+      "foodProduced": 4985616.975690058,
+      "resistantFrequency": 0.3357590771851049
+    },
+    "treatmentResult": {
+      "population": 2555,
+      "births": 3448,
+      "deaths": 39293,
+      "migration": 10020,
+      "meanScarcity": 0.06475186068257485,
+      "foodProduced": 1262278.3185940085,
+      "resistantFrequency": 0.36320939334637964
+    }
+  },
+  {
+    "seed": 4,
+    "treatment": "drought",
+    "control": {
+      "population": 12830,
+      "births": 14597,
+      "deaths": 40167,
+      "migration": 77311,
+      "meanScarcity": 0.037572289142738705,
+      "foodProduced": 4963681.315482191,
+      "resistantFrequency": 0.336087295401403
+    },
+    "treatmentResult": {
+      "population": 2654,
+      "births": 3547,
+      "deaths": 39293,
+      "migration": 9615,
+      "meanScarcity": 0.06397509045202544,
+      "foodProduced": 1276101.9579891947,
+      "resistantFrequency": 0.3436322532027129
+    }
+  },
+  {
+    "seed": 5,
+    "treatment": "drought",
+    "control": {
+      "population": 12691,
+      "births": 14564,
+      "deaths": 40273,
+      "migration": 75663,
+      "meanScarcity": 0.03883947061246748,
+      "foodProduced": 4988369.119712991,
+      "resistantFrequency": 0.34433850760381374
+    },
+    "treatmentResult": {
+      "population": 2559,
+      "births": 3363,
+      "deaths": 39204,
+      "migration": 10358,
+      "meanScarcity": 0.0645517920074337,
+      "foodProduced": 1264695.6138943634,
+      "resistantFrequency": 0.3274716686205549
+    }
+  },
+  {
+    "seed": 6,
+    "treatment": "drought",
+    "control": {
+      "population": 12961,
+      "births": 14456,
+      "deaths": 39895,
+      "migration": 74571,
+      "meanScarcity": 0.037815351707734216,
+      "foodProduced": 4969182.642888845,
+      "resistantFrequency": 0.3328446879098835
+    },
+    "treatmentResult": {
+      "population": 2522,
+      "births": 3345,
+      "deaths": 39223,
+      "migration": 10057,
+      "meanScarcity": 0.06544418836233018,
+      "foodProduced": 1250799.4751692805,
+      "resistantFrequency": 0.3338620142743854
+    }
+  },
+  {
+    "seed": 7,
+    "treatment": "drought",
+    "control": {
+      "population": 12856,
+      "births": 14459,
+      "deaths": 40003,
+      "migration": 69699,
+      "meanScarcity": 0.037713222916410084,
+      "foodProduced": 4992050.6465073535,
+      "resistantFrequency": 0.335718730553827
+    },
+    "treatmentResult": {
+      "population": 2553,
+      "births": 3363,
+      "deaths": 39210,
+      "migration": 9887,
+      "meanScarcity": 0.06421402851867229,
+      "foodProduced": 1264286.479821391,
+      "resistantFrequency": 0.35135135135135137
+    }
+  },
+  {
+    "seed": 8,
+    "treatment": "drought",
+    "control": {
+      "population": 13016,
+      "births": 14588,
+      "deaths": 39972,
+      "migration": 73310,
+      "meanScarcity": 0.037265812058396804,
+      "foodProduced": 4980286.965564739,
+      "resistantFrequency": 0.3358942839582053
+    },
+    "treatmentResult": {
+      "population": 2497,
+      "births": 3395,
+      "deaths": 39298,
+      "migration": 9982,
+      "meanScarcity": 0.06495040944571216,
+      "foodProduced": 1249879.350375996,
+      "resistantFrequency": 0.3592310772927513
+    }
+  }
+]

@@ -1,0 +1,13 @@
+.local/
+node_modules/
+.astro/
+dist/
+.preview/
+.playwright-cli/
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.log
+.vercel/
+.wrangler/

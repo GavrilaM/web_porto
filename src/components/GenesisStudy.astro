@@ -1,0 +1,215 @@
+---
+import pairs from '../data/genesis-drought.json'
+import map from '../assets/work/genesis/architecture.svg?url'
+
+const start = 38400
+const n = (x: number) => Math.round(x).toLocaleString('en-US')
+const mean = (group: 'control' | 'treatmentResult', field: 'population' | 'births' | 'deaths') =>
+  pairs.reduce((total, row) => total + row[group][field], 0) / pairs.length
+
+if (
+  new Set(pairs.map((p) => p.seed)).size !== 8 ||
+  pairs.length !== 8 ||
+  pairs.some(
+    (p) =>
+      p.treatment !== 'drought' ||
+      p.control.population <= p.treatmentResult.population ||
+      [p.control, p.treatmentResult].some((r) => start + r.births - r.deaths !== r.population),
+  )
+) {
+  throw new Error('Check Genesis drought pairs and population accounting before publishing')
+}
+const base = mean('control', 'population')
+const dry = mean('treatmentResult', 'population')
+const gap = (100 * (1 - dry / base)).toFixed(1)
+const report =
+  'https://github.com/GavrilaM/genesis/blob/79f439004fddf9311003b177a24488b091630e7e/docs/'
+---
+
+<section id="drought" aria-labelledby="dry-title">
+  <p class="mono eyebrow">Experiment 02 / Eight paired seeds</p>
+  <h2 class="display" id="dry-title">
+    After the <em>rain returned.</em>
+  </h2>
+  <p>
+    I ran each world twice for 30 years. Both runs began with {n(start)} people across 12 regions.
+    In one run, I cut mean rainfall to 15% of normal for months 25 through 144. That left 18 years
+    for recovery.
+  </p>
+  <figure>
+    <figcaption class="mono">Mean population at year 30</figcaption>
+    {(
+      [
+        ['Baseline', base],
+        ['Drought', dry],
+      ] as const
+    ).map(([label, value]) => (
+      <div class="bar">
+        <span>{label}</span>
+        <i aria-hidden="true" style={'width:' + (100 * value) / base + '%'}></i>
+        <strong>{n(value)}</strong>
+      </div>
+    ))}
+  </figure>
+  <p>
+    Every drought run ended below its paired baseline. The average final population was{' '}
+    <strong>{gap}% smaller</strong>, even though the drought runs recorded fewer deaths.
+  </p>
+  <p>
+    The difference came from births. Over 30 years the drought runs averaged{' '}
+    <strong>{n(mean('control', 'births') - mean('treatmentResult', 'births'))} fewer births</strong>{' '}
+    and {n(mean('control', 'deaths') - mean('treatmentResult', 'deaths'))} fewer deaths. For a
+    survival game, I’d track how quickly births recover after a food shortage. A death count alone
+    would miss that loss.
+  </p>
+  <details>
+    <summary>Inspect all eight pairs</summary>
+    <table>
+      <caption>People remaining at year 30</caption>
+      <thead>
+        <tr>
+          <th>Seed</th>
+          <th>Baseline</th>
+          <th>Drought</th>
+        </tr>
+      </thead>
+      <tbody>
+        {pairs.map((p) => (
+          <tr>
+            <th scope="row">{p.seed}</th>
+            <td>{n(p.control.population)}</td>
+            <td>{n(p.treatmentResult.population)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      These are fictional populations. The percentage compares the two unrounded means. Both groups
+      declined from the same starting population.
+    </p>
+  </details>
+  <h3>How I keep runs comparable</h3>
+  <p>
+    I group people by region, species, life stage and trait. Each random draw has a key that
+    includes the seed, month, subsystem, entity and draw index. An extra weather draw can’t shift
+    the sequence used for births.
+  </p>
+  <a href={map} class="diagram">
+    <img
+      src={map}
+      width="1600"
+      height="1000"
+      loading="lazy"
+      alt="Genesis architecture connecting world inputs, shared population accounting, local decisions, reproducible runs and audit records."
+    />
+    Open full-size architecture map ↗
+  </a>
+  <h3>What does observation cost?</h3>
+  <p>
+    In the 1,000-year benchmark, the anonymous simulation took 11.61 seconds. Tracking 256 people
+    with 64 active slots took 37.26 seconds with decisions off and 62.29 seconds with observations
+    enabled. All three finished with 11,883 people.
+  </p>
+  <p>
+    Allowing decisions took 70.03 seconds and left 11,833 people. Decisions changed the course of
+    the simulation, so that timing includes a different workload. These are medians of three runs
+    per configuration on a Ryzen 5 7520U with .NET 10.0.1 and seed 847192.
+  </p>
+  <p>
+    One active run kept about 31 KB of live memories and 1.16 GB of decision history. That history
+    matters for debugging. When I resumed a checkpoint at year 900, the final state and all three
+    event histories matched the uninterrupted run at year 1,000 on the tested runtime.
+  </p>
+  <a href={report + 'PHASE1B_HANDOFF.md#performance-and-retained-history'}>Benchmark notes ↗</a>
+  <a href={report + 'results/phase1b/test-results.json'}>Verification report ↗</a>
+</section>
+<style>
+  section {
+    margin: clamp(3rem, 7vw, 7rem) auto 0;
+    max-width: 960px;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+  }
+  h2 {
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    margin: 1rem 0;
+  }
+  h3 {
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+  }
+  p:not(.mono) {
+    font-size: 1.13rem;
+    line-height: 1.58;
+    max-width: 67ch;
+    margin-block: 1rem;
+  }
+  figure {
+    margin: 2rem 0;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: #163d35;
+    color: #fff;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 4.6em 1fr 4em;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  i {
+    height: 1.4rem;
+    background: #f6eed7;
+  }
+  .bar:last-child i {
+    background: #ff7549;
+  }
+  strong,
+  td {
+    text-align: right;
+  }
+  details {
+    border-block: 1px solid var(--rule);
+    margin: 1.8rem 0;
+  }
+  summary {
+    padding: 1rem 0;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.55rem 0.15rem;
+    text-align: right;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  caption {
+    text-align: left;
+    margin-bottom: 0.75rem;
+  }
+  a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin: 1rem 1rem 0 0;
+  }
+  .diagram {
+    display: block;
+    margin-right: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+</style>

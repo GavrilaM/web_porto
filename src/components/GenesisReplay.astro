@@ -1,0 +1,309 @@
+---
+import GenesisMap from './GenesisMap.astro'
+import runs from '../data/genesis.json'
+const modes = { Decide: 'Decide', ObserveOnly: 'Observe only' }
+const notes = {
+  Decide: [
+    [
+      'P1 stays in A.',
+      'Ten rations for twenty people. P1 eats half a ration and has no earlier shortage to compare it with.',
+    ],
+    [
+      'P1 crosses to B.',
+      'Two half rations in a row. P1 takes the only way out, knowing the cost of the trip but nothing about food in B.',
+    ],
+    [
+      'P1 stays in B.',
+      'A full ration at last. This is the first time P1 learns how much food is available across the pass.',
+    ],
+  ],
+  ObserveOnly: [
+    [
+      'P1 observes.',
+      'P1 records the same half ration. In this run the engine keeps memories but never asks P1 to choose a route.',
+    ],
+    [
+      'No one moves.',
+      'P1 remembers both shortages. With decisions disabled, all twenty people stay in A and B remains empty.',
+    ],
+    [
+      'Still in A.',
+      'A third half ration. Switch to Decide to see what P1 ate this month after crossing the pass.',
+    ],
+  ],
+}
+const start = runs.Decide[1]
+---
+
+<section id="replay" aria-labelledby="replay-heading" data-away="true">
+  <div class="top">
+    <div>
+      <p class="mono eyebrow">Recorded simulation &nbsp; / &nbsp; 03 months</p>
+      <h2 class="display" id="replay-heading">
+        The first <em>crossing</em>
+        <b>.</b>
+      </h2>
+    </div>
+    <div class="switch" role="group" aria-label="Decision mode" hidden>
+      {Object.entries(modes).map(([mode, label]) => (
+        <button data-mode={mode} aria-pressed={mode === 'Decide'}>
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="board">
+    <GenesisMap population={start.population} />
+    <div class="months" role="group" aria-label="Simulation month" hidden>
+      {runs.Decide.map(({ tick }) => (
+        <button data-month={tick} aria-pressed={tick === start.tick}>
+          Month {tick}
+        </button>
+      ))}
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      {Object.entries(runs).map(([mode, frames]) =>
+        frames.map(({ tick, region, ration, population }) => {
+          const [title, description] = notes[mode as keyof typeof notes][tick - 1]
+          return (
+            <div
+              data-frame={mode + tick}
+              data-a={population[0]}
+              data-b={population[1]}
+              hidden={mode !== 'Decide' || tick !== start.tick}
+            >
+              <p class="mono">
+                Month 0{tick} &nbsp; / &nbsp; {modes[mode as keyof typeof modes]}
+              </p>
+              <h3 class="display">{title}</h3>
+              <p>{description}</p>
+              <dl>
+                <div>
+                  <dt>P1’s ration in {region}</dt>
+                  <dd>{ration}%</dd>
+                </div>
+                <div>
+                  <dt>Population</dt>
+                  <dd>
+                    A · {population[0]} &nbsp; B · {population[1]}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          )
+        }),
+      )}
+    </div>
+  </div>
+  <p class="caption">
+    Each solid dot represents one person. The red marker tracks P1. The map illustrates two recorded
+    runs of the C# engine.
+  </p>
+  <noscript>
+    <p>
+      With decisions enabled, P1 stays in A for month one, moves after eating in month two, then
+      receives a full ration in B in month three. In the observation run, all twenty remain in A and
+      P1 receives half a ration each month.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  const replay = document.querySelector<HTMLElement>('#replay')
+  if (replay) {
+    const controls = replay.querySelectorAll<HTMLButtonElement>('button')
+    const frames = replay.querySelectorAll<HTMLElement>('[data-frame]')
+    const counts = replay.querySelectorAll<HTMLElement>('[data-count]')
+    let mode = 'Decide'
+    let month = '2'
+    for (const button of controls) {
+      button.addEventListener('click', () => {
+        mode = button.dataset.mode ?? mode
+        month = button.dataset.month ?? month
+        for (const item of controls)
+          item.setAttribute(
+            'aria-pressed',
+            String(item.dataset.mode === mode || item.dataset.month === month),
+          )
+        for (const frame of frames) {
+          frame.hidden = frame.dataset.frame !== mode + month
+          if (!frame.hidden) {
+            counts[0].textContent = frame.dataset.a!
+            counts[1].textContent = frame.dataset.b!
+            replay.dataset.away = String(frame.dataset.b === '1')
+          }
+        }
+      })
+    }
+    for (const group of replay.querySelectorAll<HTMLElement>('[role="group"]')) group.hidden = false
+  }
+</script>
+
+<style>
+  #replay {
+    --pine: #112f29;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.4rem);
+    border-top: 1px solid var(--ink);
+  }
+  .top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  h2.display {
+    font-size: clamp(3rem, 5.6vw, 5.1rem);
+    margin-top: 0.85rem;
+  }
+  .switch,
+  .months {
+    display: flex;
+  }
+  .switch {
+    border: 1px solid var(--pine);
+  }
+  button {
+    min-height: 46px;
+    padding: 0 1.25rem;
+    font-weight: 550;
+    font-size: 0.98rem;
+  }
+  button:hover {
+    background: #e3e2d5;
+  }
+  button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: 2px;
+  }
+  .switch button[aria-pressed='true'] {
+    color: var(--paper);
+    background: var(--pine);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: 65fr 35fr;
+    grid-template-rows: 1fr auto;
+    background: var(--pine);
+  }
+  .months {
+    grid-column: 1;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .months button {
+    flex: 1;
+    padding: 0.25rem;
+    min-height: 56px;
+  }
+  .months button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px var(--sun);
+    color: var(--accent);
+  }
+  .readout {
+    grid-column: 2;
+    grid-row: 1/3;
+    display: grid;
+    padding: clamp(1.45rem, 2.65vw, 2.6rem);
+    color: var(--paper);
+  }
+  .readout > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .readout .mono {
+    color: #cbdece;
+  }
+  h3.display {
+    font-size: clamp(2.45rem, 3.7vw, 3.4rem);
+    margin: 1.4rem 0 1rem;
+  }
+  h3 + p {
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    margin-bottom: 1.4rem;
+    text-wrap: pretty;
+  }
+  dl {
+    margin-top: auto;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4em;
+    border-top: 1px solid #ffffff52;
+    padding: 0.65em 0;
+    align-items: baseline;
+  }
+  dl div:last-child {
+    padding-bottom: 0;
+  }
+  dd {
+    font-family: Plex, monospace;
+  }
+  .caption {
+    margin: 1rem 0;
+    color: #49524d;
+    font-size: 0.94rem;
+  }
+  @media (max-width: 1050px) {
+    .board {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .readout > div {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 0 6%;
+    }
+    .readout .mono,
+    h3,
+    h3 + p {
+      grid-column: 1;
+    }
+    h3 + p {
+      margin-bottom: 0;
+    }
+    dl {
+      grid-column: 2;
+      grid-row: 1/4;
+      align-self: center;
+      margin: 0;
+    }
+  }
+  @media (max-width: 660px) {
+    .top {
+      margin-bottom: 1rem;
+    }
+    .switch {
+      width: 100%;
+    }
+    .switch button {
+      flex: 1;
+      padding: 0;
+    }
+    .months button {
+      min-height: 48px;
+      font-size: 0.91rem;
+    }
+    .readout {
+      padding: 1.3rem;
+    }
+    .readout > div {
+      display: flex;
+    }
+    dl {
+      align-self: stretch;
+    }
+
+    h3.display {
+      margin: 0.8rem 0;
+    }
+    h3 + p {
+      margin-bottom: 1rem;
+    }
+  }
+</style>

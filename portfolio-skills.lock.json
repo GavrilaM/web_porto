@@ -1,0 +1,130 @@
+{
+  "impeccable": {
+    "source": "https://github.com/pbakaus/impeccable.git",
+    "commit": "4006cae68095612e4f0cced015c83d3af3348444",
+    "date": "2026-12-16",
+    "path": ".agents/skills/impeccable",
+    "license": "Apache-2.0",
+    "adapted": true
+  },
+  "design-taste-frontend": {
+    "source": "https://github.com/Leonxlnx/taste-skill.git",
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "date": "2026-11-27",
+    "path": "skills/taste-skill",
+    "license": "MIT",
+    "adapted": true
+  },
+  "animate": {
+    "source": "https://github.com/emilkowalski/skills.git",
+    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+    "date": "2026-12-16",
+    "path": "skills/animate",
+    "license": "MIT",
+    "adapted": false
+  },
+  "animation-performance": {
+    "source": "https://github.com/emilkowalski/skills.git",
+    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+    "date": "2026-12-16",
+    "path": "skills/animation-performance",
+    "license": "MIT",
+    "adapted": false
+  },
+  "review-animations": {
+    "source": "https://github.com/emilkowalski/skills.git",
+    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+    "date": "2026-12-16",
+    "path": "skills/review-animations",
+    "license": "MIT",
+    "adapted": true
+  },
+  "web-design-guidelines": {
+    "source": "https://github.com/vercel-labs/agent-skills.git",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "date": "2026-12-11",
+    "path": "skills/web-design-guidelines",
+    "license": "MIT",
+    "adapted": false
+  },
+  "web-quality-audit": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/web-quality-audit",
+    "license": "MIT",
+    "adapted": false
+  },
+  "performance": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/performance",
+    "license": "MIT",
+    "adapted": false
+  },
+  "core-web-vitals": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/core-web-vitals",
+    "license": "MIT",
+    "adapted": false
+  },
+  "accessibility": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/accessibility",
+    "license": "MIT",
+    "adapted": false
+  },
+  "seo": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/seo",
+    "license": "MIT",
+    "adapted": false
+  },
+  "best-practices": {
+    "source": "https://github.com/addyosmani/web-quality-skills.git",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "date": "2026-08-24",
+    "path": "skills/best-practices",
+    "license": "MIT",
+    "adapted": false
+  },
+  "playwright-cli": {
+    "source": "https://github.com/microsoft/playwright-cli.git",
+    "commit": "d959ce0253a77c2d3762a7d723991c27b42911b4",
+    "date": "2026-12-14",
+    "path": "skills/playwright-cli",
+    "license": "Apache-2.0",
+    "adapted": false
+  },
+  "copy-editing": {
+    "source": "https://github.com/coreyhaines31/marketingskills.git",
+    "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "date": "2026-12-14",
+    "path": "skills/copy-editing",
+    "license": "MIT",
+    "adapted": false
+  },
+  "copywriting": {
+    "source": "https://github.com/coreyhaines31/marketingskills.git",
+    "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "date": "2026-12-14",
+    "path": "skills/copywriting",
+    "license": "MIT",
+    "adapted": false
+  },
+  "better-typography": {
+    "source": "https://github.com/jakubkrehel/skills.git",
+    "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+    "date": "2026-12-12",
+    "path": "skills/better-typography",
+    "license": "MIT",
+    "adapted": false
+  }
+}

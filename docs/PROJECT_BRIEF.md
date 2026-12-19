@@ -1,0 +1,4 @@
+# Brief · 17 Desember 2026
+Portofolio personal untuk rekruter lokal dan internasional, engineering manager, creative director dan kolaborator. Dalam sepuluh detik pertama, arah bidang dan pintu menuju karya perlu terlihat. Pemilik memilih nama publik Gavrila. Jangan sertakan nama lengkap atau nomor telepon. Fokus pada Software Developer yang merancang sistem dan simulasi. Perlihatkan kemampuan menyusun fondasi melalui contoh model data, batas komponen dan urutan peristiwa. Kontak dan CV publik menunggu konfirmasi. Jangan mengisi dari akun perangkat.
+
+Setelah studi tiga arah, pemilik memilih beranda editorial A, arsip C dan Playground B. Gunakan ilustrasi Genesis dan profil singkat berdasarkan karya nyata. Prioritaskan keterbacaan, komposisi, pengalaman ponsel, interaksi opsional dan perangkat GPU terintegrasi. Konten web berbahasa Inggris. Biaya rutin Rp0. Tidak ada peluncuran atau push.
